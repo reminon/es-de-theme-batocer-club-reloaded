@@ -92,14 +92,14 @@ Released: ${systemReleaseYear}</text>
          <pos>0.807265 0.816667</pos>
          <origin>0 0</origin>
          <size>0.0952993 0.183333</size>
-         <path>./../../_inc/esde/anim/invader-359b7af8.json</path>
+         <path>./../../_inc/esde/anim/invader-c29a1b47.json</path>
          <zIndex>100</zIndex>
       </animation>
       <animation name="snakervill">
          <pos>0.750427 -0.0101852</pos>
          <origin>0 0</origin>
          <size>0.123932 0.272222</size>
-         <path>./../../_inc/esde/anim/snakervill-71db7979.json</path>
+         <path>./../../_inc/esde/anim/snakervill-33d45258.json</path>
          <zIndex>150</zIndex>
       </animation>
       <image name="batocera">
@@ -115,7 +115,7 @@ Released: ${systemReleaseYear}</text>
          <pos>0.397008 0</pos>
          <origin>0 0</origin>
          <size>0.259829 0.177778</size>
-         <path>./../../_inc/esde/anim/lightbatocera-5c9295b1.json</path>
+         <path>./../../_inc/esde/anim/lightbatocera-e84bfb23.json</path>
          <zIndex>120</zIndex>
       </animation>
       <image name="club">
@@ -131,7 +131,7 @@ Released: ${systemReleaseYear}</text>
          <pos>0.609401 0</pos>
          <origin>0 0</origin>
          <size>0.18376 0.201852</size>
-         <path>./../../_inc/esde/anim/lightclub-401dc4cf.json</path>
+         <path>./../../_inc/esde/anim/lightclub-8f577709.json</path>
          <zIndex>110</zIndex>
       </animation>
       <systemstatus name="system-status">
@@ -381,14 +381,14 @@ Released: ${systemReleaseYear}</text>
          <pos>0.807265 0.816667</pos>
          <origin>0 0</origin>
          <size>0.0952993 0.183333</size>
-         <path>./../../_inc/esde/anim/invader-359b7af8.json</path>
+         <path>./../../_inc/esde/anim/invader-c29a1b47.json</path>
          <zIndex>100</zIndex>
       </animation>
       <animation name="snakervill">
          <pos>0.750427 -0.0101852</pos>
          <origin>0 0</origin>
          <size>0.123932 0.272222</size>
-         <path>./../../_inc/esde/anim/snakervill-71db7979.json</path>
+         <path>./../../_inc/esde/anim/snakervill-33d45258.json</path>
          <zIndex>150</zIndex>
       </animation>
       <image name="batocera">
@@ -404,7 +404,7 @@ Released: ${systemReleaseYear}</text>
          <pos>0.397008 0</pos>
          <origin>0 0</origin>
          <size>0.259829 0.177778</size>
-         <path>./../../_inc/esde/anim/lightbatocera-5c9295b1.json</path>
+         <path>./../../_inc/esde/anim/lightbatocera-e84bfb23.json</path>
          <zIndex>120</zIndex>
       </animation>
       <image name="club">
@@ -420,7 +420,7 @@ Released: ${systemReleaseYear}</text>
          <pos>0.609401 0</pos>
          <origin>0 0</origin>
          <size>0.18376 0.201852</size>
-         <path>./../../_inc/esde/anim/lightclub-401dc4cf.json</path>
+         <path>./../../_inc/esde/anim/lightclub-8f577709.json</path>
          <zIndex>110</zIndex>
       </animation>
       <badges name="badges">
@@ -678,14 +678,14 @@ Released: ${systemReleaseYear}</text>
          <pos>0.807265 0.816667</pos>
          <origin>0 0</origin>
          <size>0.0952993 0.183333</size>
-         <path>./../../_inc/esde/anim/invader-359b7af8.json</path>
+         <path>./../../_inc/esde/anim/invader-c29a1b47.json</path>
          <zIndex>100</zIndex>
       </animation>
       <animation name="snakervill">
          <pos>0.750427 -0.0101852</pos>
          <origin>0 0</origin>
          <size>0.123932 0.272222</size>
-         <path>./../../_inc/esde/anim/snakervill-71db7979.json</path>
+         <path>./../../_inc/esde/anim/snakervill-33d45258.json</path>
          <zIndex>150</zIndex>
       </animation>
       <image name="batocera">
@@ -701,7 +701,7 @@ Released: ${systemReleaseYear}</text>
          <pos>0.397008 0</pos>
          <origin>0 0</origin>
          <size>0.259829 0.177778</size>
-         <path>./../../_inc/esde/anim/lightbatocera-5c9295b1.json</path>
+         <path>./../../_inc/esde/anim/lightbatocera-e84bfb23.json</path>
          <zIndex>120</zIndex>
       </animation>
       <image name="club">
@@ -717,7 +717,7 @@ Released: ${systemReleaseYear}</text>
          <pos>0.609401 0</pos>
          <origin>0 0</origin>
          <size>0.18376 0.201852</size>
-         <path>./../../_inc/esde/anim/lightclub-401dc4cf.json</path>
+         <path>./../../_inc/esde/anim/lightclub-8f577709.json</path>
          <zIndex>110</zIndex>
       </animation>
       <badges name="badges">
@@ -944,14 +944,14 @@ Released: ${systemReleaseYear}</text>
          <pos>0.807265 0.816667</pos>
          <origin>0 0</origin>
          <size>0.0952993 0.183333</size>
-         <path>./../../_inc/esde/anim/invader-359b7af8.json</path>
+         <path>./../../_inc/esde/anim/invader-c29a1b47.json</path>
          <zIndex>100</zIndex>
       </animation>
       <animation name="snakervill">
          <pos>0.750427 -0.0101852</pos>
          <origin>0 0</origin>
          <size>0.123932 0.272222</size>
-         <path>./../../_inc/esde/anim/snakervill-71db7979.json</path>
+         <path>./../../_inc/esde/anim/snakervill-33d45258.json</path>
          <zIndex>150</zIndex>
       </animation>
       <image name="batocera">
@@ -967,7 +967,7 @@ Released: ${systemReleaseYear}</text>
          <pos>0.397008 0</pos>
          <origin>0 0</origin>
          <size>0.259829 0.177778</size>
-         <path>./../../_inc/esde/anim/lightbatocera-5c9295b1.json</path>
+         <path>./../../_inc/esde/anim/lightbatocera-e84bfb23.json</path>
          <zIndex>120</zIndex>
       </animation>
       <image name="club">
@@ -983,7 +983,7 @@ Released: ${systemReleaseYear}</text>
          <pos>0.609401 0</pos>
          <origin>0 0</origin>
          <size>0.18376 0.201852</size>
-         <path>./../../_inc/esde/anim/lightclub-401dc4cf.json</path>
+         <path>./../../_inc/esde/anim/lightclub-8f577709.json</path>
          <zIndex>110</zIndex>
       </animation>
       <systemstatus name="system-status">

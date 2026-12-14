@@ -183,6 +183,8 @@ def lottie(name, key, d):
     crop = crop.resize((bw, bh))
     W, H = bw + 2 * padx, bh + 2 * pady
     buf = io.BytesIO(); crop.save(buf, 'PNG')
+    # ES-DE drew one animation's art in all of them, apparently matching images by asset id
+    art = 'art-' + hashlib.sha1(buf.getvalue()).hexdigest()[:12]
     opac, place = [], []
     for f in range(frames + 1):
         t = f * 1000 / FPS
@@ -199,9 +201,9 @@ def lottie(name, key, d):
         return {'a': 1, 'k': k + [{'t': frames}]}
     still = lambda v: {'a': 0, 'k': v}
     anim = {'v': '5.5.2', 'fr': FPS, 'ip': 0, 'op': frames, 'w': W, 'h': H,
-            'assets': [{'id': 'art', 'w': bw, 'h': bh, 'u': '', 'e': 1,
+            'assets': [{'id': art, 'w': bw, 'h': bh, 'u': '', 'e': 1,
                         'p': 'data:image/png;base64,' + base64.b64encode(buf.getvalue()).decode()}],
-            'layers': [{'ddd': 0, 'ty': 2, 'ind': 1, 'refId': 'art', 'ip': 0, 'op': frames, 'st': 0,
+            'layers': [{'ddd': 0, 'ty': 2, 'ind': 1, 'refId': art, 'ip': 0, 'op': frames, 'st': 0,
                         'ks': {'o': keys(opac), 'p': keys(place), 'a': still([0, 0, 0]),
                                's': still([100, 100, 100]), 'r': still(0)}}]}
     os.makedirs('_inc/esde/anim', exist_ok=True)
