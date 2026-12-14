@@ -9,6 +9,7 @@ theme pictures (stock Jarn shows its first frame).
 """
 import io
 import json
+import math
 import re
 import sys
 import zipfile
@@ -20,8 +21,9 @@ ROOT = Path(__file__).resolve().parent.parent
 IMG = ROOT / '_inc/images'
 FONTS = ROOT / '_inc/fonts'
 
-# Jarn lays a view out below its header; the bottom strip is under the hint bar.
-CANVAS_W, CANVAS_H, VISIBLE_H = 1920, 923, 831
+# A Jarn view is the strip between its header and hint bar (Thor top screen).
+CANVAS_W, CANVAS_H = 1920, 831
+VISIBLE_H = CANVAS_H
 # The 16:9 art, scaled to the visible height and pushed to the right edge.
 ART_W = round(VISIBLE_H * 16 / 9)
 ART_X = CANVAS_W - ART_W
@@ -46,12 +48,24 @@ def png(image, colors=None):
     return out.getvalue()
 
 
+def slow_club(doc):
+    """The original flickers the CLUB glow about 8 times a second; make it a 2 s pulse instead."""
+    keys = doc['layers'][2]['ks']['o']['k']  # snakervill, lightbatocera, lightclub, invader
+    for key in keys:
+        level = 87.5 + 12.5 * math.cos(2 * math.pi * key['t'] / (2 * doc['fr']))
+        for part in ('s', 'e'):
+            if part in key:
+                key[part] = [round(level, 2)]
+
+
 def neon_frames():
     """The ES-DE port's neon loop, rendered and placed in the art region."""
     from rlottie_python import LottieAnimation
     ratio = (ROOT / '_inc/esde/ratio-169.xml').read_text()
     name = re.search(r'anim/(neon-\w+\.json)', ratio).group(1)
-    with LottieAnimation.from_file(str(ROOT / '_inc/esde/anim' / name)) as anim:
+    doc = json.loads((ROOT / '_inc/esde/anim' / name).read_text())
+    slow_club(doc)
+    with LottieAnimation.from_data(json.dumps(doc)) as anim:
         step = 1000 // anim.lottie_animation_get_framerate()
         frames = [place_art([anim.render_pillow_frame(frame_num=i, width=1920, height=1080).convert('RGBA')])
                   for i in range(anim.lottie_animation_get_totalframe())]
@@ -106,7 +120,7 @@ def picture(id_, r, source, z, **extra):
     return {'type': 'picture', 'id': id_, 'rect': r, 'z': z, 'source': source, **extra}
 
 
-def text(id_, r, content, color='#FFFFFF', style='body', **extra):
+def text(id_, r, content, color='#FFFFFF', style='caption', **extra):
     return {'type': 'text', 'id': id_, 'rect': r, 'z': -1, 'content': content,
             'style': style, 'slotColor': color, **extra}
 
@@ -160,23 +174,23 @@ def build_views():
         picture('boxart', art_rect(0.82, 0.4, 0.2, 0.36, 0.5, 0.5), media('Cover'), -4, fit='fit'),
         picture('marquee', art_rect(0.415, 0.535, 0.12, 0.05, 0.0, 1.0), media('Marquee'), -3, fit='fit'),
         picture('syslogo', rect(20, 5, 380, 95), {'type': 'system', 'kind': 'logo'}, -3, fit='fit'),
-        text('l_players', art_rect(0.38, 0.59, 0.09, 0.035), static('Players:'), label),
-        text('players', art_rect(0.47, 0.59, 0.06, 0.035), game('players')),
-        text('l_genre', art_rect(0.54, 0.59, 0.08, 0.035), static('Genre:'), label),
-        text('genre', art_rect(0.63, 0.59, 0.30, 0.035), game('genre')),
-        text('l_released', art_rect(0.38, 0.635, 0.10, 0.035), static('Released:'), label),
-        {'type': 'date', 'id': 'released', 'z': -1, 'rect': art_rect(0.485, 0.635, 0.11, 0.035),
-         'field': 'releaseDate', 'format': 'short', 'style': 'body', 'slotColor': '#FFFFFF'},
-        text('l_plays', art_rect(0.60, 0.635, 0.10, 0.035), static('Play count:'), label),
-        text('plays', art_rect(0.705, 0.635, 0.04, 0.035), game('playCount')),
-        {'type': 'rating', 'id': 'stars', 'z': -1, 'rect': art_rect(0.76, 0.62, 0.17, 0.06),
+        text('l_players', art_rect(0.38, 0.59, 0.11, 0.045), static('Players:'), label),
+        text('players', art_rect(0.49, 0.59, 0.07, 0.045), game('players')),
+        text('l_genre', art_rect(0.57, 0.59, 0.09, 0.045), static('Genre:'), label),
+        text('genre', art_rect(0.66, 0.59, 0.27, 0.045), game('genre')),
+        text('l_released', art_rect(0.38, 0.645, 0.11, 0.045), static('Released:'), label),
+        {'type': 'date', 'id': 'released', 'z': -1, 'rect': art_rect(0.49, 0.645, 0.13, 0.045),
+         'field': 'releaseDate', 'format': 'short', 'style': 'caption', 'slotColor': '#FFFFFF'},
+        text('l_plays', art_rect(0.63, 0.645, 0.08, 0.045), static('Plays:'), label),
+        text('plays', art_rect(0.71, 0.645, 0.05, 0.045), game('playCount')),
+        {'type': 'rating', 'id': 'stars', 'z': -1, 'rect': art_rect(0.77, 0.64, 0.16, 0.055),
          'color': 'accent'},
-        text('desc', art_rect(0.38, 0.705, 0.55, 0.22), game('description'),
-             maxLines=6, verticalAlign='start'),
+        text('desc', art_rect(0.38, 0.715, 0.55, 0.2), game('description'),
+             maxLines=4, verticalAlign='start'),
     ]
     games = {
         'primary': {
-            'type': 'list', 'box': rect(10, 110, 440, VISIBLE_H - 120), 'rows': 11,
+            'type': 'list', 'box': rect(10, 110, 610, VISIBLE_H - 120), 'rows': 11,
             'rowStyle': 'labelStrong',
             'colors': {'text': '#7FABFE', 'focusText': '#FFFF00', 'focusFill': '#40FFFFFF'},
         },
