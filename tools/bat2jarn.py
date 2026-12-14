@@ -151,6 +151,8 @@ def build_views():
         'primary': wheel({'type': 'system', 'kind': 'logo'}),
         'layers': [
             wall,
+            # The frame's inner wall is opaque, so it sits under the video.
+            full('wallinner', 'art/system_back.png', -30),
             # Played from the player's System videos folder: this repo's own folder.
             {'type': 'video', 'id': 'sysvideo', 'z': -20, 'delayMs': 400, 'audio': False,
              'rect': art_rect(0.6414, 0.5565, 0.6172, 0.713, 0.5, 0.5), 'fit': 'crop'},
@@ -203,7 +205,8 @@ def main():
     assets['art/wall.png'] = png(cover(load('underground.jpg'), CANVAS_W, CANVAS_H).convert('RGB'))
     logos = [load(n) for n in ('batocera.png', 'club.png')]
     assets['art/neon.webp'] = animated_webp(*neon_frames())
-    assets['art/system.png'] = png(place_art([load('background.png'), load('overlay.png'), load('white.png')]))
+    assets['art/system_back.png'] = png(place_art([load('background.png')]))
+    assets['art/system.png'] = png(place_art([load('overlay.png'), load('white.png')]))
     assets['art/logos.png'] = png(place_art(logos))
 
     back = load('backOverlay.png')
