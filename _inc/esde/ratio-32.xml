@@ -124,6 +124,11 @@
          <colorEnd>46dddd</colorEnd>
          <zIndex>110</zIndex>
       </image>
+      <systemstatus name="system-status">
+         <pos>0.5 0.995</pos>
+         <origin>0.5 1</origin>
+         <height>0.03</height>
+      </systemstatus>
    </view>
    <view name="gamelist">
       <image name="scratch">
@@ -402,5 +407,10 @@
          <slots>manual,completed,favorite,kidgame,altemulator</slots>
          <zIndex>5</zIndex>
       </badges>
+      <systemstatus name="system-status">
+         <pos>0.5 0.995</pos>
+         <origin>0.5 1</origin>
+         <height>0.03</height>
+      </systemstatus>
    </view>
 </theme>

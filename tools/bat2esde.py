@@ -134,12 +134,37 @@ def layout(view, sel):
     esde = 'system' if view == 'system' else 'gamelist'
     return f'   <view name="{esde}">\n{body}   </view>\n'
 
+# No Batocera layout is wider than 16:9, so keep the 16:9 one centred at true proportions
+WIDE = {'19.5:9': 19.5 / 9, '20:9': 20 / 9, '21:9': 21 / 9}
+FULL_BLEED = ('wallpaper', 'wallpaperVideo', 'scratch')
+XSCALED = ('size', 'maxSize', 'itemSize', 'horizontalMargin')
+
+def widen(xml, ratio):
+    k = (16 / 9) / ratio; off = (1 - k) / 2
+    theme = ET.fromstring(xml)
+    for e in theme.iter():
+        if e.get('name') is None or e.tag in ('view', 'helpsystem', 'systemstatus') or e.get('name') in FULL_BLEED: continue
+        for c in e:
+            if c.tag == 'horizontalMargin': c.text = f'{float(c.text) * k:.6g}'
+            elif c.tag in XSCALED + ('pos',):
+                x, y = num(c.text)
+                c.text = f'{x * k + (off if c.tag == "pos" else 0):.6g} {y:.6g}'
+    return ET.tostring(theme, encoding='unicode') + '\n'
+
+# ES-DE's status icons default to the top right, on top of the theme's logo art
+STATUS = el('systemstatus', 'system-status', [('pos', '0.5 0.995'), ('origin', '0.5 1'), ('height', '0.03')])
+
 os.makedirs('_inc/esde/systems', exist_ok=True)
 for ratio, key in RATIOS.items():
     sel = dict(chosen, screenRatio=key)
-    xml = '<theme>\n' + layout('system', sel) + layout('video', sel) + '</theme>\n'
+    views = [layout(v, sel).replace('   </view>\n', STATUS + '   </view>\n') for v in ('system', 'video')]
+    xml = '<theme>\n' + ''.join(views) + '</theme>\n'
     # included files resolve ./ against their own folder
-    open(f'_inc/esde/ratio-{key}.xml', 'w').write(xml.replace('>./', '>./../../'))
+    xml = xml.replace('>./', '>./../../')
+    open(f'_inc/esde/ratio-{key}.xml', 'w').write(xml)
+    if ratio == '16:9':
+        for name, value in WIDE.items():
+            open(f'_inc/esde/ratio-{name.replace(":", "-")}.xml', 'w').write(widen(xml, value))
 
 ALIAS = dict(n3ds='3ds', atarixe='atarixegs', cdimono1='cdi', cdtv='amigacdtv', mark3='mastersystem', megacdjp='megacd',
     megadrivejp='megadrive-japan', moto='thomson', pcenginecd='pce-cd', plus4='cplus4', saturnjp='saturn', sega32xjp='sega32x',
@@ -149,18 +174,19 @@ ALIAS = dict(n3ds='3ds', atarixe='atarixegs', cdimono1='cdi', cdtv='amigacdtv', 
 for new, old in ALIAS.items():
     open(f'_inc/esde/systems/{new}.xml', 'w').write(f'<theme>\n   <variables>\n      <artDir>{old}</artDir>\n   </variables>\n</theme>\n')
 
-ratios = ''.join(f'   <aspectRatio name="{r}">\n      <include>./_inc/esde/ratio-{k}.xml</include>\n   </aspectRatio>\n' for r, k in RATIOS.items())
+ALL = {**RATIOS, **{r: r.replace(':', '-') for r in WIDE}}
+ratios = ''.join(f'   <aspectRatio name="{r}">\n      <include>./_inc/esde/ratio-{k}.xml</include>\n   </aspectRatio>\n' for r, k in ALL.items())
 sounds = ''.join(f'      <sound name="{n}">\n         <path>./_inc/{f}.wav</path>\n      </sound>\n' for n, f in (('systembrowse', 'wheel'), ('scroll', 'gamelist')))
 open('theme.xml', 'w').write('<theme>\n   <variables>\n      <artDir>${system.theme}</artDir>\n   </variables>\n'
     '   <include>./_inc/esde/systems/${system.theme}.xml</include>\n'
     f'   <view name="all">\n{sounds}   </view>\n{ratios}</theme>\n')
 open('capabilities.xml', 'w').write('<themeCapabilities>\n   <themeName>Batocera Club Reloaded</themeName>\n'
-    + ''.join(f'   <aspectRatio>{r}</aspectRatio>\n' for r in RATIOS) + '</themeCapabilities>\n')
+    + ''.join(f'   <aspectRatio>{r}</aspectRatio>\n' for r in ALL) + '</themeCapabilities>\n')
 
 # ES-DE falls back to the root theme.xml when a system folder has none
 removed = 0
 for s in os.listdir('.'):
     f = os.path.join(s, 'theme.xml')
     if os.path.isfile(f): os.remove(f); removed += 1
-print(f'wrote 5 layouts, {len(ALIAS)} system aliases, removed {removed} per-system theme.xml')
+print(f'wrote {len(ALL)} layouts, {len(ALIAS)} system aliases, removed {removed} per-system theme.xml')
 print('not converted:', *sorted(skipped), sep='\n  ')

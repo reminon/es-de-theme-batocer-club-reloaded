@@ -26,4 +26,13 @@
    <aspectRatio name="3:2">
       <include>./_inc/esde/ratio-32.xml</include>
    </aspectRatio>
+   <aspectRatio name="19.5:9">
+      <include>./_inc/esde/ratio-19.5-9.xml</include>
+   </aspectRatio>
+   <aspectRatio name="20:9">
+      <include>./_inc/esde/ratio-20-9.xml</include>
+   </aspectRatio>
+   <aspectRatio name="21:9">
+      <include>./_inc/esde/ratio-21-9.xml</include>
+   </aspectRatio>
 </theme>
