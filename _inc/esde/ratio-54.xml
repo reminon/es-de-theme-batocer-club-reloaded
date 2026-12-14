@@ -132,6 +132,16 @@ Released: ${systemReleaseYear}</text>
          <color>${fxColor}</color>
          <zIndex>6000</zIndex>
       </image>
+      <video name="music">
+         <pos>0 0</pos>
+         <origin>0 0</origin>
+         <size>0.01 0.01</size>
+         <path>./../../_inc/esde/music.mp4</path>
+         <audio>true</audio>
+         <delay>0</delay>
+         <pillarboxes>false</pillarboxes>
+         <zIndex>0</zIndex>
+      </video>
    </view>
    <variant name="list">
    <view name="gamelist">

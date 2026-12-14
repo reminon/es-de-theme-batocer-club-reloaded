@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Convert the Batocera Club Reloaded theme.xml into an ES-DE theme (run from theme root).
    --set name=value picks a Batocera subset option (default: first listed)."""
-import argparse, base64, hashlib, io, json, math, os, re, shutil, sys, xml.etree.ElementTree as ET
+import argparse, base64, hashlib, io, json, math, os, re, shutil, subprocess, sys, xml.etree.ElementTree as ET
 from xml.sax.saxutils import escape
 from PIL import Image, ImageChops
 
@@ -214,6 +214,17 @@ def lottie(name, key, d):
     return el('animation', name, [('pos', f'{left:.6g} {top:.6g}'), ('origin', '0 0'),
         ('size', f'{W / SCREEN[0]:.6g} {H / SCREEN[1]:.6g}'), ('path', './' + out), ('zIndex', d.get('zIndex', 10))])
 
+# ES-DE themes have no music element, so the track rides on a tiny looping video
+TRACK, MUSIC = '_inc/clubMusic/Jesse Kreidel  Booty Club.ogg', '_inc/esde/music.mp4'
+
+def music_video():
+    if not os.path.exists(MUSIC):
+        os.makedirs(os.path.dirname(MUSIC), exist_ok=True)
+        subprocess.run(['ffmpeg', '-v', 'error', '-f', 'lavfi', '-i', 'color=c=black:s=32x32:r=10', '-i', TRACK,
+            '-shortest', '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '128k', MUSIC], check=True)
+    return el('video', 'music', [('pos', '0 0'), ('origin', '0 0'), ('size', '0.01 0.01'), ('path', './' + MUSIC),
+        ('audio', 'true'), ('delay', '0'), ('pillarboxes', 'false'), ('zIndex', 0)])
+
 def layout(view, sel):
     els = flatten(view, sel)
     # Batocera styles date/rating fields through <text> groups; carry that onto the typed element
@@ -237,7 +248,7 @@ def layout(view, sel):
 
 # No Batocera layout is wider than 16:9, so keep the 16:9 one centred at true proportions
 WIDE = {'19.5:9': 19.5 / 9, '20:9': 20 / 9, '21:9': 21 / 9}
-FULL_BLEED = ('wallpaper', 'wallpaperVideo', 'scratch', 'fx')
+FULL_BLEED = ('wallpaper', 'wallpaperVideo', 'scratch', 'fx', 'music')
 XSCALED = ('size', 'maxSize', 'itemSize', 'itemSpacing', 'horizontalMargin')
 
 def widen(xml, ratio):
@@ -266,7 +277,9 @@ for ratio, key in RATIOS.items():
     sel = dict(chosen, screenRatio=key)
     fx = el('image', 'fx', [('pos', '0 0'), ('size', '1 1'), ('path', './_inc/${fxFile}.png'), ('tile', 'true'),
         ('color', '${fxColor}'), ('zIndex', 6000)])
-    def with_fx(view): return layout(view, sel).replace('   </view>\n', fx + '   </view>\n')
+    def with_fx(view):
+        extra = fx + (music_video() if view == 'system' else '')
+        return layout(view, sel).replace('   </view>\n', extra + '   </view>\n')
     xml = ('<theme>\n' + with_fx('system')
         + ''.join(f'   <variant name="{n}">\n{with_fx(v)}   </variant>\n' for n, v, _ in VARIANTS) + '</theme>\n')
     # included files resolve ./ against their own folder
