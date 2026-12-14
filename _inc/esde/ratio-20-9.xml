@@ -20,6 +20,13 @@
          <textColor>ffffff</textColor>
          <iconColor>ffffff</iconColor>
       </helpsystem>
+      <image name="overlay">
+         <pos>0.9 0.5</pos>
+         <origin>1 0.5</origin>
+         <maxSize>0.8 2</maxSize>
+         <path>./../../_inc/images/overlay.png</path>
+         <zIndex>7</zIndex>
+      </image>
       <image name="wallpaper">
          <pos>0 0</pos>
          <origin>0 0</origin>
@@ -35,7 +42,7 @@
          <origin>0 0</origin>
          <size>1 1</size>
          <audio>false</audio>
-         <zIndex>1</zIndex>
+         <zIndex>0.5</zIndex>
          <path>./../../_inc/images/underground.mp4</path>
       </video>
       <text name="systemText">
@@ -60,9 +67,9 @@ Released: ${systemReleaseYear}</text>
          <text>${system.fullName}</text>
          <fontPath>./../../_inc/fonts/snes.ttf</fontPath>
          <textColor>dddddd</textColor>
-         <itemSize>0.16 0.14</itemSize>
+         <itemSize>0.16 0.16</itemSize>
          <itemScale>1.4</itemScale>
-         <itemRotation>7</itemRotation>
+         <itemRotation>6.5</itemRotation>
          <itemRotationOrigin>-4.1 0.5</itemRotationOrigin>
          <itemsBeforeCenter>2</itemsBeforeCenter>
          <itemsAfterCenter>2</itemsAfterCenter>
@@ -70,13 +77,20 @@ Released: ${systemReleaseYear}</text>
          <wheelHorizontalAlignment>left</wheelHorizontalAlignment>
          <zIndex>75</zIndex>
       </carousel>
+      <image name="background3">
+         <pos>0.9 0.5</pos>
+         <origin>1 0.5</origin>
+         <maxSize>0.8 2</maxSize>
+         <path>./../../_inc/images/background.png</path>
+         <zIndex>2</zIndex>
+      </image>
       <video name="backgroundvideo">
          <pos>0.613125 0.556481</pos>
          <origin>0.5 0.5</origin>
          <size>0.49375 0.712963</size>
          <delay>0.4</delay>
          <audio>true</audio>
-         <zIndex>2</zIndex>
+         <zIndex>2.5</zIndex>
          <path>./../../${artDir}/_inc/system.mp4</path>
          <default>./../../_inc/comingsoon.mp4</default>
       </video>
@@ -88,6 +102,26 @@ Released: ${systemReleaseYear}</text>
          <color>0b8bff</color>
          <zIndex>10</zIndex>
       </text>
+      <image name="backOverlay">
+         <pos>0.9 0.5</pos>
+         <origin>1 0.5</origin>
+         <maxSize>0.8 2</maxSize>
+         <path>./../../_inc/images/backOverlay.png</path>
+         <color>121212</color>
+         <colorEnd>121212</colorEnd>
+         <gradientType>vertical</gradientType>
+         <zIndex>1</zIndex>
+      </image>
+      <image name="white">
+         <pos>0.9 0.5</pos>
+         <origin>1 0.5</origin>
+         <maxSize>0.8 2</maxSize>
+         <path>./../../_inc/images/white.png</path>
+         <color>ffffff</color>
+         <colorEnd>ffffff</colorEnd>
+         <gradientType>vertical</gradientType>
+         <zIndex>8</zIndex>
+      </image>
       <animation name="invader">
          <pos>0.799583 0.816667</pos>
          <origin>0 0</origin>
@@ -96,10 +130,10 @@ Released: ${systemReleaseYear}</text>
          <zIndex>100</zIndex>
       </animation>
       <animation name="snakervill">
-         <pos>0.744166 -0.0101852</pos>
+         <pos>0.745834 -0.00925926</pos>
          <origin>0 0</origin>
-         <size>0.120834 0.272222</size>
-         <path>./../../_inc/esde/anim/snakervill-33d45258.json</path>
+         <size>0.101666 0.24537</size>
+         <path>./../../_inc/esde/anim/snakervill-1b88e1d6.json</path>
          <zIndex>150</zIndex>
       </animation>
       <image name="batocera">
@@ -179,8 +213,8 @@ Released: ${systemReleaseYear}</text>
          <pos>0.108 0.005</pos>
          <origin>0.0 0.0</origin>
          <maxSize>0.16 0.11</maxSize>
-         <path>./../../_inc/logos/${artDir}.png</path>
-         <default>./../../${artDir}/_inc/system.png</default>
+         <path>./../../${artDir}/_inc/system.png</path>
+         <default>./../../_inc/logos/${artDir}.png</default>
          <zIndex>10</zIndex>
       </image>
       <helpsystem name="help">
@@ -190,6 +224,13 @@ Released: ${systemReleaseYear}</text>
          <textColor>ffffff</textColor>
          <iconColor>ffffff</iconColor>
       </helpsystem>
+      <image name="overlay">
+         <pos>0.9 0.5</pos>
+         <origin>1 0.5</origin>
+         <maxSize>0.8 2</maxSize>
+         <path>./../../_inc/images/overlay.png</path>
+         <zIndex>7</zIndex>
+      </image>
       <image name="wallpaper">
          <pos>0 0</pos>
          <origin>0 0</origin>
@@ -205,7 +246,7 @@ Released: ${systemReleaseYear}</text>
          <origin>0 0</origin>
          <size>1 1</size>
          <audio>false</audio>
-         <zIndex>1</zIndex>
+         <zIndex>0.5</zIndex>
          <path>./../../_inc/images/underground.mp4</path>
       </video>
       <textlist name="gamelist">
@@ -377,6 +418,26 @@ Released: ${systemReleaseYear}</text>
          <color>ffffffe6</color>
          <zIndex>5</zIndex>
       </image>
+      <image name="backOverlay">
+         <pos>0.9 0.5</pos>
+         <origin>1 0.5</origin>
+         <maxSize>0.8 2</maxSize>
+         <path>./../../_inc/images/backOverlay.png</path>
+         <color>121212</color>
+         <colorEnd>121212</colorEnd>
+         <gradientType>vertical</gradientType>
+         <zIndex>1</zIndex>
+      </image>
+      <image name="white">
+         <pos>0.9 0.5</pos>
+         <origin>1 0.5</origin>
+         <maxSize>0.8 2</maxSize>
+         <path>./../../_inc/images/white.png</path>
+         <color>ffffff</color>
+         <colorEnd>ffffff</colorEnd>
+         <gradientType>vertical</gradientType>
+         <zIndex>8</zIndex>
+      </image>
       <animation name="invader">
          <pos>0.799583 0.816667</pos>
          <origin>0 0</origin>
@@ -385,10 +446,10 @@ Released: ${systemReleaseYear}</text>
          <zIndex>100</zIndex>
       </animation>
       <animation name="snakervill">
-         <pos>0.744166 -0.0101852</pos>
+         <pos>0.745834 -0.00925926</pos>
          <origin>0 0</origin>
-         <size>0.120834 0.272222</size>
-         <path>./../../_inc/esde/anim/snakervill-33d45258.json</path>
+         <size>0.101666 0.24537</size>
+         <path>./../../_inc/esde/anim/snakervill-1b88e1d6.json</path>
          <zIndex>150</zIndex>
       </animation>
       <image name="batocera">
@@ -475,6 +536,13 @@ Released: ${systemReleaseYear}</text>
          <textColor>ffffff</textColor>
          <iconColor>ffffff</iconColor>
       </helpsystem>
+      <image name="overlay">
+         <pos>0.9 0.5</pos>
+         <origin>1 0.5</origin>
+         <maxSize>0.8 2</maxSize>
+         <path>./../../_inc/images/overlay.png</path>
+         <zIndex>7</zIndex>
+      </image>
       <image name="wallpaper">
          <pos>0 0</pos>
          <origin>0 0</origin>
@@ -490,7 +558,7 @@ Released: ${systemReleaseYear}</text>
          <origin>0 0</origin>
          <size>1 1</size>
          <audio>false</audio>
-         <zIndex>1</zIndex>
+         <zIndex>0.5</zIndex>
          <path>./../../_inc/images/underground.mp4</path>
       </video>
       <image name="mask">
@@ -669,10 +737,30 @@ Released: ${systemReleaseYear}</text>
       <image name="logo1">
          <pos>0.26 0.02</pos>
          <origin>0 0</origin>
-         <maxSize>0.12 0.11</maxSize>
-         <path>./../../_inc/logos/${artDir}.png</path>
-         <default>./../../${artDir}/_inc/system.png</default>
+         <maxSize>0.16 0.11</maxSize>
+         <path>./../../${artDir}/_inc/system.png</path>
+         <default>./../../_inc/logos/${artDir}.png</default>
          <zIndex>10</zIndex>
+      </image>
+      <image name="backOverlay">
+         <pos>0.9 0.5</pos>
+         <origin>1 0.5</origin>
+         <maxSize>0.8 2</maxSize>
+         <path>./../../_inc/images/backOverlay.png</path>
+         <color>121212</color>
+         <colorEnd>121212</colorEnd>
+         <gradientType>vertical</gradientType>
+         <zIndex>1</zIndex>
+      </image>
+      <image name="white">
+         <pos>0.9 0.5</pos>
+         <origin>1 0.5</origin>
+         <maxSize>0.8 2</maxSize>
+         <path>./../../_inc/images/white.png</path>
+         <color>ffffff</color>
+         <colorEnd>ffffff</colorEnd>
+         <gradientType>vertical</gradientType>
+         <zIndex>8</zIndex>
       </image>
       <animation name="invader">
          <pos>0.799583 0.816667</pos>
@@ -682,10 +770,10 @@ Released: ${systemReleaseYear}</text>
          <zIndex>100</zIndex>
       </animation>
       <animation name="snakervill">
-         <pos>0.744166 -0.0101852</pos>
+         <pos>0.745834 -0.00925926</pos>
          <origin>0 0</origin>
-         <size>0.120834 0.272222</size>
-         <path>./../../_inc/esde/anim/snakervill-33d45258.json</path>
+         <size>0.101666 0.24537</size>
+         <path>./../../_inc/esde/anim/snakervill-1b88e1d6.json</path>
          <zIndex>150</zIndex>
       </animation>
       <image name="batocera">
@@ -772,6 +860,13 @@ Released: ${systemReleaseYear}</text>
          <textColor>ffffff</textColor>
          <iconColor>ffffff</iconColor>
       </helpsystem>
+      <image name="overlay">
+         <pos>0.9 0.5</pos>
+         <origin>1 0.5</origin>
+         <maxSize>0.8 2</maxSize>
+         <path>./../../_inc/images/overlay.png</path>
+         <zIndex>7</zIndex>
+      </image>
       <image name="wallpaper">
          <pos>0 0</pos>
          <origin>0 0</origin>
@@ -787,7 +882,7 @@ Released: ${systemReleaseYear}</text>
          <origin>0 0</origin>
          <size>1 1</size>
          <audio>false</audio>
-         <zIndex>1</zIndex>
+         <zIndex>0.5</zIndex>
          <path>./../../_inc/images/underground.mp4</path>
       </video>
       <text name="md_lbl_releasedate">
@@ -940,6 +1035,26 @@ Released: ${systemReleaseYear}</text>
          <fontPath>./../../_inc/fonts/gomarice_no_continue.ttf</fontPath>
          <zIndex>5</zIndex>
       </grid>
+      <image name="backOverlay">
+         <pos>0.9 0.5</pos>
+         <origin>1 0.5</origin>
+         <maxSize>0.8 2</maxSize>
+         <path>./../../_inc/images/backOverlay.png</path>
+         <color>121212</color>
+         <colorEnd>121212</colorEnd>
+         <gradientType>vertical</gradientType>
+         <zIndex>1</zIndex>
+      </image>
+      <image name="white">
+         <pos>0.9 0.5</pos>
+         <origin>1 0.5</origin>
+         <maxSize>0.8 2</maxSize>
+         <path>./../../_inc/images/white.png</path>
+         <color>ffffff</color>
+         <colorEnd>ffffff</colorEnd>
+         <gradientType>vertical</gradientType>
+         <zIndex>8</zIndex>
+      </image>
       <animation name="invader">
          <pos>0.799583 0.816667</pos>
          <origin>0 0</origin>
@@ -948,10 +1063,10 @@ Released: ${systemReleaseYear}</text>
          <zIndex>100</zIndex>
       </animation>
       <animation name="snakervill">
-         <pos>0.744166 -0.0101852</pos>
+         <pos>0.745834 -0.00925926</pos>
          <origin>0 0</origin>
-         <size>0.120834 0.272222</size>
-         <path>./../../_inc/esde/anim/snakervill-33d45258.json</path>
+         <size>0.101666 0.24537</size>
+         <path>./../../_inc/esde/anim/snakervill-1b88e1d6.json</path>
          <zIndex>150</zIndex>
       </animation>
       <image name="batocera">

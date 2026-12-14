@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Convert the Batocera Club Reloaded theme.xml into an ES-DE theme (run from theme root).
-   --set name=value picks a Batocera subset option (default: first listed)."""
+   --set name=value picks a Batocera subset option (default: first listed, except colorset, credits and logos)."""
 import argparse, base64, hashlib, io, json, math, os, re, shutil, subprocess, sys, xml.etree.ElementTree as ET
 from xml.sax.saxutils import escape
 from PIL import Image, ImageChops
@@ -13,6 +13,8 @@ raw = re.sub(r'<!--.*?-->', '', raw, flags=re.S)  # source has comments strict X
 root = ET.fromstring(raw[raw.index('<theme'):])
 subsets = {s.get('name'): [i.get('name') for i in s.findall('include')] for s in root.findall('subset')}
 chosen = {k: v[0] for k, v in subsets.items()}
+# this fork's setup where it differs from the first listed option
+chosen.update(colorset='default', credits='snakervill', logos='default')
 for kv in a.set:
     k, v = kv.split('=', 1)
     if v not in subsets.get(k, []): sys.exit(f'bad --set {kv}; options: {subsets.get(k, list(subsets))}')
@@ -57,7 +59,11 @@ def geo(d):
     g = pick(d, 'pos', 'origin', 'size')
     if d.get('maxSize'): g.append(('maxSize', ' '.join(f'{min(x, 2):g}' for x in num(d['maxSize']))))
     return g
-def offscreen(d): return 'pos' in d and max(num(d['pos'])) >= 1
+def offscreen(d):
+    # off screen only if the left/top edge is past it; pos is where the origin sits
+    if 'pos' not in d: return False
+    size = num(d.get('size') or d.get('maxSize') or '0 0')
+    return any(p - o * min(s, 1) >= 1 for p, o, s in zip(num(d['pos']), num(d.get('origin', '0 0')), size))
 def static(p): return bool(p) and ('${artDir}' in p or ('$' not in p and os.path.exists(p)))
 
 LABELS = {'md_lbl_players': 'Players:', 'md_lbl_releasedate': 'Released:', 'md_lbl_genre': 'Genre:', 'md_lbl_playcount': 'Play count:'}
@@ -112,7 +118,9 @@ def convert(view, d, name):
     if t == 'image':
         if name in ('logo', 'logo1'):
             if view == 'system': return ''
-            return el('image', name, geo(d) + [('path', './_inc/logos/${artDir}.png'), ('default', './${artDir}/_inc/system.png')] + z)
+            paths = ['./_inc/logos/${artDir}.png', './${artDir}/_inc/system.png']
+            if chosen['logos'] != 'classic': paths.reverse()
+            return el('image', name, geo(d) + [('path', paths[0]), ('default', paths[1])] + z)
         if name in MEDIA:
             return el('image', name, geo(d) + [('imageType', MEDIA[name]), ('default', d.get('default')), ('color', d.get('color'))] + z)
         if static(d.get('path')):
@@ -122,7 +130,9 @@ def convert(view, d, name):
         if name == 'md_video': return el('video', name, common + [('imageType', 'screenshot,cover')])
         p = './${artDir}/_inc/system.mp4' if name == 'backgroundvideo' else d.get('path')
         if static(p):
-            if name == 'wallpaperVideo': common = [('pos', '0 0'), ('origin', '0 0'), ('size', '1 1'), ('audio', 'false'), ('zIndex', 1)]
+            # sit above the backdrop image that shares its zIndex in the source
+            if name == 'backgroundvideo': common = [(k, float(v) + 0.5 if k == 'zIndex' and v else v) for k, v in common]
+            if name == 'wallpaperVideo': common = [('pos', '0 0'), ('origin', '0 0'), ('size', '1 1'), ('audio', 'false'), ('zIndex', 0.5)]
             return el('video', name, common + [('path', p), ('default', d.get('default'))])
     if t == 'text':
         if name in LABELS: return el('text', name, geo(d) + [('text', LABELS[name])] + text_style(d) + z)
