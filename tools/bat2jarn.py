@@ -24,6 +24,10 @@ FONTS = ROOT / '_inc/fonts'
 # A Jarn view is the strip between its header and hint bar (Thor top screen).
 CANVAS_W, CANVAS_H = 1920, 831
 VISIBLE_H = CANVAS_H
+# Brightness of the lit art that never moves (frame, sign, neon): less OLED ghosting.
+GLOW = 0.55
+# The system and game wheel: column width, slot spacing and turn per slot.
+WHEEL_W, WHEEL_PITCH, WHEEL_DEGREES = 720, 190, 6.5
 # The 16:9 art, scaled to the visible height and pushed to the right edge.
 ART_W = round(VISIBLE_H * 16 / 9)
 ART_X = CANVAS_W - ART_W
@@ -48,6 +52,12 @@ def png(image, colors=None):
     return out.getvalue()
 
 
+def dim(image):
+    """Scale colour by GLOW; alpha stays, so nothing turns see-through."""
+    r, g, b, a = image.split()
+    return Image.merge('RGBA', [c.point(lambda v: round(v * GLOW)) for c in (r, g, b)] + [a])
+
+
 def slow_club(doc):
     """The original flickers the CLUB glow about 8 times a second; make it a 2 s pulse instead."""
     keys = doc['layers'][2]['ks']['o']['k']  # snakervill, lightbatocera, lightclub, invader
@@ -69,7 +79,7 @@ def neon_frames():
         step = 1000 // anim.lottie_animation_get_framerate()
         frames = [place_art([anim.render_pillow_frame(frame_num=i, width=1920, height=1080).convert('RGBA')])
                   for i in range(anim.lottie_animation_get_totalframe())]
-    return frames, int(step)
+    return [dim(f) for f in frames], int(step)
 
 
 def animated_webp(frames, step):
@@ -137,18 +147,24 @@ def full(id_, path, z, **extra):
     return picture(id_, rect(0, 0, CANVAS_W, VISIBLE_H), file(path), z, fit='crop', **extra)
 
 
-def wheel(art):
-    """The ES-DE port's vertical wheel: 6.5 degrees a slot, hub far off the left edge."""
-    return {'type': 'shelf', 'box': rect(10, 0, 520, VISIBLE_H), 'axis': 'vertical', 'art': art,
-            'itemsBefore': 2, 'itemsAfter': 2, 'focusedScale': 1.4, 'showTitle': False,
-            'itemSize': {'width': round(460 / CANVAS_W, 4), 'height': round(200 / CANVAS_H, 4)},
-            'itemFit': 'fit', 'itemPlate': False, 'wheelRotation': 6.5, 'wheelOriginX': -2.57}
+def wheel(art, width, height):
+    """The ES-DE port's vertical wheel: 6.5 degrees a slot, hub far off the left edge.
+
+    width x height is the focused slot; Jarn insets a bare system logo to 80% of it.
+    """
+    # Hub distance that puts neighbouring slots WHEEL_PITCH canvas pixels apart.
+    radius = WHEEL_PITCH / math.sin(math.radians(WHEEL_DEGREES))
+    return {'type': 'shelf', 'box': rect(0, 0, WHEEL_W, VISIBLE_H), 'axis': 'vertical', 'art': art,
+            'itemsBefore': 2, 'itemsAfter': 2, 'focusedScale': 1.5, 'showTitle': False,
+            'itemSize': {'width': round(width / CANVAS_W, 4), 'height': round(height / CANVAS_H, 4)},
+            'itemFit': 'fit', 'itemPlate': False, 'wheelRotation': WHEEL_DEGREES,
+            'wheelOriginX': round(0.5 - radius / width, 2)}
 
 
 def build_views():
     wall = picture('wall', rect(0, 0, CANVAS_W, CANVAS_H), file('art/wall.png'), -40, fit='crop')
     systems = {
-        'primary': wheel({'type': 'system', 'kind': 'logo'}),
+        'primary': wheel({'type': 'system', 'kind': 'logo'}, 700, 300),
         'layers': [
             wall,
             # The frame's inner wall is opaque, so it sits under the video.
@@ -194,7 +210,7 @@ def build_views():
         text('desc', art_rect(0.38, 0.715, 0.55, 0.2), game('description'),
              maxLines=4, verticalAlign='start'),
     ]
-    games = {'primary': wheel(media('Marquee')), 'layers': layers}
+    games = {'primary': wheel(media('Marquee'), 560, 240), 'layers': layers}
     return {'systems': systems, 'games': games}
 
 
@@ -206,8 +222,8 @@ def main():
     logos = [load(n) for n in ('batocera.png', 'club.png')]
     assets['art/neon.webp'] = animated_webp(*neon_frames())
     assets['art/system_back.png'] = png(place_art([load('background.png')]))
-    assets['art/system.png'] = png(place_art([load('overlay.png'), load('white.png')]))
-    assets['art/logos.png'] = png(place_art(logos))
+    assets['art/system.png'] = png(dim(place_art([load('overlay.png'), load('white.png')])))
+    assets['art/logos.png'] = png(dim(place_art(logos)))
 
     back = load('backOverlay.png')
     back = ImageChops.multiply(back, Image.new('RGBA', back.size, (0x12, 0x12, 0x12, 255)))
@@ -217,7 +233,7 @@ def main():
     frame = load('mdFrame.png').resize((round(0.32 * 1920), round(0.36 * 1080)), Image.LANCZOS)
     hud.alpha_composite(frame, (round(0.38 * 1920), round(0.22 * 1080)))
     hud.paste((255, 255, 255, 180), (730, 749, 1786, 752))
-    assets['art/game_front.png'] = png(place_art([hud, load('overlay.png'), load('white.png')]))
+    assets['art/game_front.png'] = png(dim(place_art([hud, load('overlay.png'), load('white.png')])))
 
     system_art = {}
     found = sorted(ROOT.glob('*/_inc/system.png'))
