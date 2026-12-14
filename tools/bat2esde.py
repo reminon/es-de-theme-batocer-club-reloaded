@@ -143,7 +143,7 @@ def widen(xml, ratio):
     k = (16 / 9) / ratio; off = (1 - k) / 2
     theme = ET.fromstring(xml)
     for e in theme.iter():
-        if e.get('name') is None or e.tag in ('view', 'helpsystem', 'systemstatus') or e.get('name') in FULL_BLEED: continue
+        if e.get('name') is None or e.tag in ('view', 'helpsystem') or e.get('name') in FULL_BLEED: continue
         for c in e:
             if c.tag == 'horizontalMargin': c.text = f'{float(c.text) * k:.6g}'
             elif c.tag in XSCALED + ('pos',):
@@ -151,14 +151,10 @@ def widen(xml, ratio):
                 c.text = f'{x * k + (off if c.tag == "pos" else 0):.6g} {y:.6g}'
     return ET.tostring(theme, encoding='unicode') + '\n'
 
-# ES-DE's status icons default to the top right, on top of the theme's logo art
-STATUS = el('systemstatus', 'system-status', [('pos', '0.5 0.995'), ('origin', '0.5 1'), ('height', '0.03')])
-
 os.makedirs('_inc/esde/systems', exist_ok=True)
 for ratio, key in RATIOS.items():
     sel = dict(chosen, screenRatio=key)
-    views = [layout(v, sel).replace('   </view>\n', STATUS + '   </view>\n') for v in ('system', 'video')]
-    xml = '<theme>\n' + ''.join(views) + '</theme>\n'
+    xml = '<theme>\n' + layout('system', sel) + layout('video', sel) + '</theme>\n'
     # included files resolve ./ against their own folder
     xml = xml.replace('>./', '>./../../')
     open(f'_inc/esde/ratio-{key}.xml', 'w').write(xml)
