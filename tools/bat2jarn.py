@@ -137,23 +137,27 @@ def full(id_, path, z, **extra):
     return picture(id_, rect(0, 0, CANVAS_W, VISIBLE_H), file(path), z, fit='crop', **extra)
 
 
+def wheel(art):
+    """The ES-DE port's vertical wheel: 6.5 degrees a slot, hub far off the left edge."""
+    return {'type': 'shelf', 'box': rect(10, 0, 520, VISIBLE_H), 'axis': 'vertical', 'art': art,
+            'itemsBefore': 2, 'itemsAfter': 2, 'focusedScale': 1.4, 'showTitle': False,
+            'itemSize': {'width': round(460 / CANVAS_W, 4), 'height': round(200 / CANVAS_H, 4)},
+            'itemFit': 'fit', 'itemPlate': False, 'wheelRotation': 6.5, 'wheelOriginX': -2.57}
+
+
 def build_views():
     wall = picture('wall', rect(0, 0, CANVAS_W, CANVAS_H), file('art/wall.png'), -40, fit='crop')
     systems = {
-        'primary': {
-            'type': 'shelf', 'box': rect(20, 0, 520, VISIBLE_H), 'axis': 'vertical',
-            'art': {'type': 'system', 'kind': 'logo'},
-            'itemsBefore': 2, 'itemsAfter': 2, 'focusedScale': 1.4, 'showTitle': False,
-            'itemSize': {'width': 0.23, 'height': 0.18}, 'itemFit': 'fit', 'itemPlate': False,
-        },
+        'primary': wheel({'type': 'system', 'kind': 'logo'}),
         'layers': [
             wall,
+            # Played from the player's System videos folder: this repo's own folder.
+            {'type': 'video', 'id': 'sysvideo', 'z': -20, 'delayMs': 400, 'audio': False,
+             'rect': art_rect(0.6414, 0.5565, 0.6172, 0.713, 0.5, 0.5), 'fit': 'crop'},
             full('frame', 'art/system.png', -10),
             full('neon', 'art/neon.webp', -9),
             full('logos', 'art/logos.png', -8),
-            text('sysname', art_rect(0.35, 0.83, 0.55, 0.045),
-                 {'type': 'system', 'field': 'title'}, style='labelStrong'),
-            text('syscount', art_rect(0.35, 0.875, 0.55, 0.035),
+            text('syscount', art_rect(0.06, 0.9, 0.24, 0.05),
                  {'type': 'system', 'field': 'gameCount'}, color='#7FABFE', style='label'),
         ],
     }
@@ -173,7 +177,7 @@ def build_views():
          'fallback': media('Screenshot'), 'fallbacks': [media('Cover')], 'fit': 'crop'},
         picture('boxart', art_rect(0.82, 0.4, 0.2, 0.36, 0.5, 0.5), media('Cover'), -4, fit='fit'),
         picture('marquee', art_rect(0.415, 0.535, 0.12, 0.05, 0.0, 1.0), media('Marquee'), -3, fit='fit'),
-        picture('syslogo', rect(20, 5, 380, 95), {'type': 'system', 'kind': 'logo'}, -3, fit='fit'),
+        picture('badge', art_rect(0.2, 0.02, 0.2, 0.11), {'type': 'system', 'kind': 'art'}, -3, fit='fit'),
         text('l_players', art_rect(0.38, 0.59, 0.11, 0.045), static('Players:'), label),
         text('players', art_rect(0.49, 0.59, 0.07, 0.045), game('players')),
         text('l_genre', art_rect(0.57, 0.59, 0.09, 0.045), static('Genre:'), label),
@@ -188,14 +192,7 @@ def build_views():
         text('desc', art_rect(0.38, 0.715, 0.55, 0.2), game('description'),
              maxLines=4, verticalAlign='start'),
     ]
-    games = {
-        'primary': {
-            'type': 'list', 'box': rect(10, 110, 610, VISIBLE_H - 120), 'rows': 11,
-            'rowStyle': 'labelStrong',
-            'colors': {'text': '#7FABFE', 'focusText': '#FFFF00', 'focusFill': '#40FFFFFF'},
-        },
-        'layers': layers,
-    }
+    games = {'primary': wheel(media('Marquee')), 'layers': layers}
     return {'systems': systems, 'games': games}
 
 
@@ -223,10 +220,16 @@ def main():
     found = sorted(ROOT.glob('*/_inc/system.png'))
     for path in found:
         name = path.parent.parent.name
-        logo = Image.open(path).convert('RGBA')
-        logo.thumbnail((440, 220), Image.LANCZOS)
-        assets[f'logos/{name}.png'] = png(logo, colors=256)
-        system_art[name] = {'logo': f'logos/{name}.png'}
+        entry = system_art[name] = {}
+        for key, source, prefix, size in (('art', path, 'badges', (440, 220)),
+                                          ('logo', ROOT / '_inc/logos' / f'{name}.png', 'logos', (600, 300))):
+            if source.exists():
+                image = Image.open(source).convert('RGBA')
+                image.thumbnail(size, Image.LANCZOS)
+                entry[key] = f'{prefix}/{name}.png'
+                assets[entry[key]] = png(image, colors=256)
+        if (path.parent / 'system.mp4').exists():
+            entry['video'] = f'{name}/_inc/system.mp4'
     for name in list(system_art):
         for alias in ALIASES.get(name, []):
             system_art.setdefault(alias, system_art[name])
@@ -260,7 +263,7 @@ def main():
     biggest = max(len(d) for d in assets.values())
     print(f'{out}: {out.stat().st_size / 1e6:.1f} MB zipped, '
           f'{sum(map(len, assets.values())) / 1e6:.1f} MB unpacked, '
-          f'largest file {biggest / 1e6:.1f} MB, {len(found)} system logos')
+          f'largest file {biggest / 1e6:.1f} MB, {len(found)} systems')
 
 
 if __name__ == '__main__':
