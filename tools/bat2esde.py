@@ -236,7 +236,7 @@ def layout(view, sel):
     body = ''.join(lottie(n, f'{view}-{key}', d) or convert(view, d, n) for (_, n), d in els.items())
     if view in ('video', 'gamecarousel'):
         body += el('badges', 'badges', [('pos', '0.339 0.31'), ('origin', '0 0'), ('size', '0.031 0.5'), ('direction', 'column'),
-            ('lines', 5), ('itemsPerLine', 1), ('slots', 'manual,completed,favorite,kidgame,altemulator'), ('zIndex', 5)])
+            ('lines', 1), ('itemsPerLine', 5), ('slots', 'manual,completed,favorite,kidgame,altemulator'), ('zIndex', 5)])
         icons = ''.join(f'\n         <customBadgeIcon badge="{b}">./_inc/images/{f}.png</customBadgeIcon>'
                         for b, f in (('manual', 'book'), ('favorite', 'Contest'), ('kidgame', 'kid')))
         body = body.replace('<slots>', icons.lstrip() + '\n         <slots>')

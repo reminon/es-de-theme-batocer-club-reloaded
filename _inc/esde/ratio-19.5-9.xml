@@ -428,8 +428,8 @@ Released: ${systemReleaseYear}</text>
          <origin>0 0</origin>
          <size>0.0254359 0.5</size>
          <direction>column</direction>
-         <lines>5</lines>
-         <itemsPerLine>1</itemsPerLine>
+         <lines>1</lines>
+         <itemsPerLine>5</itemsPerLine>
          <customBadgeIcon badge="manual">./../../_inc/images/book.png</customBadgeIcon>
          <customBadgeIcon badge="favorite">./../../_inc/images/Contest.png</customBadgeIcon>
          <customBadgeIcon badge="kidgame">./../../_inc/images/kid.png</customBadgeIcon>
@@ -724,8 +724,8 @@ Released: ${systemReleaseYear}</text>
          <origin>0 0</origin>
          <size>0.0254359 0.5</size>
          <direction>column</direction>
-         <lines>5</lines>
-         <itemsPerLine>1</itemsPerLine>
+         <lines>1</lines>
+         <itemsPerLine>5</itemsPerLine>
          <customBadgeIcon badge="manual">./../../_inc/images/book.png</customBadgeIcon>
          <customBadgeIcon badge="favorite">./../../_inc/images/Contest.png</customBadgeIcon>
          <customBadgeIcon badge="kidgame">./../../_inc/images/kid.png</customBadgeIcon>
