@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Convert the Batocera Club Reloaded theme.xml into an ES-DE theme (run from theme root).
    --set name=value picks a Batocera subset option (default: first listed)."""
-import argparse, base64, io, json, math, os, re, shutil, sys, xml.etree.ElementTree as ET
+import argparse, base64, hashlib, io, json, math, os, re, shutil, sys, xml.etree.ElementTree as ET
 from xml.sax.saxutils import escape
 from PIL import Image, ImageChops
 
@@ -61,7 +61,7 @@ def offscreen(d): return 'pos' in d and max(num(d['pos'])) >= 1
 def static(p): return bool(p) and ('${artDir}' in p or ('$' not in p and os.path.exists(p)))
 
 LABELS = {'md_lbl_players': 'Players:', 'md_lbl_releasedate': 'Released:', 'md_lbl_genre': 'Genre:', 'md_lbl_playcount': 'Play count:'}
-META = {'md_players': 'players', 'md_genre': 'genre', 'md_playcount': 'playcount', 'md_description': 'description'}
+META = {'md_name': 'name', 'md_players': 'players', 'md_genre': 'genre', 'md_playcount': 'playcount', 'md_description': 'description'}
 MEDIA = {'md_image': 'screenshot,titlescreen', 'md_thumbnail': 'cover', 'md_marquee': 'marquee'}
 
 def text_style(d):
@@ -70,6 +70,25 @@ def text_style(d):
 def convert(view, d, name):
     t = d['_type']; z = [('zIndex', d.get('zIndex'))]
     if d.get('visible') == 'false' or offscreen(d): return ''
+    if name == 'scanlines': return ''  # offered as color schemes instead
+    # in grid view the big preview would sit on top of the grid
+    if view == 'grid' and name in ('md_video', 'md_image'): return ''
+    if t == 'gamecarousel':
+        side = d.get('logoAlignment', 'left'); n = int(float(d.get('maxLogoCount', 5))) // 2
+        return el('carousel', name, [('type', 'verticalWheel')] + geo(d) + [('color', d.get('color')),
+            ('imageType', d.get('imageSource', 'marquee')), ('fontPath', './_inc/fonts/gomarice_no_continue.ttf'),
+            ('textColor', 'f4affc'), ('itemSize', d.get('logoSize')), ('itemScale', d.get('logoScale')),
+            ('itemRotation', d.get('logoRotation')), ('itemRotationOrigin', d.get('logoRotationOrigin')),
+            ('itemsBeforeCenter', n), ('itemsAfterCenter', n), ('itemHorizontalAlignment', side),
+            ('wheelHorizontalAlignment', side), ('zIndex', d.get('zIndex'))])
+    if t == 'imagegrid':
+        size, gap = num(d['size']), num(d.get('margin', '0.01 0.02'))
+        cols, rows = (int(x) for x in num(d.get('autoLayout', '3 2')))
+        item = ((size[0] - gap[0] * (cols - 1)) / cols, (size[1] - gap[1] * (rows - 1)) / rows)
+        return el('grid', name, geo(d) + [('imageType', 'cover,screenshot'), ('itemSize', f'{item[0]:.6g} {item[1]:.6g}'),
+            ('itemSpacing', f'{gap[0]:g} {gap[1]:g}'), ('itemScale', '1.05'), ('selectorColor', '46dcdc66'),
+            ('textColor', 'ffffff'), ('fontPath', './_inc/fonts/gomarice_no_continue.ttf'), ('zIndex', d.get('zIndex'))])
+    if t == 'gridtile': return ''
     # launch-screen splash and near-invisible animated overlays would cover the UI without storyboards
     if name.startswith('openLogo') or (t in ('image', 'video') and float(d.get('opacity') or 1) < 0.05):
         skipped.add(f'{view}: {t} {name} (animated overlay)'); return ''
@@ -186,8 +205,9 @@ def lottie(name, key, d):
                         'ks': {'o': keys(opac), 'p': keys(place), 'a': still([0, 0, 0]),
                                's': still([100, 100, 100]), 'r': still(0)}}]}
     os.makedirs('_inc/esde/anim', exist_ok=True)
-    out = f'_inc/esde/anim/{name}-{key}.json'
-    with open(out, 'w') as fh: json.dump(anim, fh, separators=(',', ':'))
+    text = json.dumps(anim, separators=(',', ':'))
+    out = f'_inc/esde/anim/{name}-{hashlib.sha1(text.encode()).hexdigest()[:8]}.json'
+    with open(out, 'w') as fh: fh.write(text)
     pos, origin = num(d.get('pos', '0 0')), num(d.get('origin', '0 0'))
     left = pos[0] - origin[0] * size_on_screen[0] + box[0] / img.width * size_on_screen[0] - padx / SCREEN[0]
     top = pos[1] - origin[1] * size_on_screen[1] + box[1] / img.height * size_on_screen[1] - pady / SCREEN[1]
@@ -203,7 +223,7 @@ def layout(view, sel):
             els[(tag, n)] = {**{k: v for k, v in style.items() if k in ('fontPath', 'fontSize', 'color')}, **els[(tag, n)]}
     key = next(k for k, v in RATIOS.items() if v == sel['screenRatio']).replace(':', '-')
     body = ''.join(lottie(n, f'{view}-{key}', d) or convert(view, d, n) for (_, n), d in els.items())
-    if view == 'video':
+    if view in ('video', 'gamecarousel'):
         body += el('badges', 'badges', [('pos', '0.339 0.31'), ('origin', '0 0'), ('size', '0.031 0.5'), ('direction', 'column'),
             ('lines', 5), ('itemsPerLine', 1), ('slots', 'manual,completed,favorite,kidgame,altemulator'), ('zIndex', 5)])
         icons = ''.join(f'\n         <customBadgeIcon badge="{b}">./_inc/images/{f}.png</customBadgeIcon>'
@@ -217,14 +237,14 @@ def layout(view, sel):
 
 # No Batocera layout is wider than 16:9, so keep the 16:9 one centred at true proportions
 WIDE = {'19.5:9': 19.5 / 9, '20:9': 20 / 9, '21:9': 21 / 9}
-FULL_BLEED = ('wallpaper', 'wallpaperVideo', 'scratch')
-XSCALED = ('size', 'maxSize', 'itemSize', 'horizontalMargin')
+FULL_BLEED = ('wallpaper', 'wallpaperVideo', 'scratch', 'fx')
+XSCALED = ('size', 'maxSize', 'itemSize', 'itemSpacing', 'horizontalMargin')
 
 def widen(xml, ratio):
     k = (16 / 9) / ratio; off = (1 - k) / 2
     theme = ET.fromstring(xml)
     for e in theme.iter():
-        if e.get('name') is None or e.tag in ('view', 'helpsystem', 'systemstatus') or e.get('name') in FULL_BLEED: continue
+        if e.get('name') is None or e.tag in ('view', 'variant', 'helpsystem', 'systemstatus') or e.get('name') in FULL_BLEED: continue
         for c in e:
             if c.tag == 'horizontalMargin': c.text = f'{float(c.text) * k:.6g}'
             elif c.tag in XSCALED + ('pos',):
@@ -232,11 +252,23 @@ def widen(xml, ratio):
                 c.text = f'{x * k + (off if c.tag == "pos" else 0):.6g} {y:.6g}'
     return ET.tostring(theme, encoding='unicode') + '\n'
 
+VARIANTS = (('list', 'video', 'Game list'), ('carousel', 'gamecarousel', 'Carousel'), ('grid', 'grid', 'Grid'))
+# Batocera's "static effect" option: (name, label, image, tint)
+EFFECTS = (('none', 'No effect', 'white', 'ffffff00'), ('scanlines', 'Scanlines', 'scanlines', 'ffffffff'),
+    ('scanlines-fine', 'Fine scanlines', 'scanlinesFine', 'ffffffff'),
+    ('scanlines-vertical', 'Vertical scanlines', 'scanlinesVertical', 'ffffffff'),
+    ('scanlines-vertical-fine', 'Fine vertical scanlines', 'scanlinesVerticalFine', 'ffffffff'),
+    ('crt', 'CRT', 'crt', 'ffffff90'), ('phosphor', 'Phosphor', 'phosphore', 'ffffffff'),
+    ('phosphor-plus', 'Phosphor plus', 'phosphorePlus', 'ffffffff'))
 shutil.rmtree('_inc/esde/anim', ignore_errors=True)
 os.makedirs('_inc/esde/systems', exist_ok=True)
 for ratio, key in RATIOS.items():
     sel = dict(chosen, screenRatio=key)
-    xml = '<theme>\n' + layout('system', sel) + layout('video', sel) + '</theme>\n'
+    fx = el('image', 'fx', [('pos', '0 0'), ('size', '1 1'), ('path', './_inc/${fxFile}.png'), ('tile', 'true'),
+        ('color', '${fxColor}'), ('zIndex', 6000)])
+    def with_fx(view): return layout(view, sel).replace('   </view>\n', fx + '   </view>\n')
+    xml = ('<theme>\n' + with_fx('system')
+        + ''.join(f'   <variant name="{n}">\n{with_fx(v)}   </variant>\n' for n, v, _ in VARIANTS) + '</theme>\n')
     # included files resolve ./ against their own folder
     xml = xml.replace('>./', '>./../../')
     open(f'_inc/esde/ratio-{key}.xml', 'w').write(xml)
@@ -260,9 +292,13 @@ ratios = ''.join(f'   <aspectRatio name="{r}">\n      <include>./_inc/esde/ratio
 sounds = ''.join(f'      <sound name="{n}">\n         <path>./_inc/{f}.wav</path>\n      </sound>\n' for n, f in (('systembrowse', 'wheel'), ('scroll', 'gamelist')))
 open('theme.xml', 'w').write('<theme>\n   <variables>\n      <artDir>${system.theme}</artDir>\n      <systemManufacturer>-</systemManufacturer>\n      <systemReleaseYear>-</systemReleaseYear>\n   </variables>\n'
     '   <include>./_inc/esde/systems/${system.theme}.xml</include>\n'
-    f'   <view name="all">\n{sounds}   </view>\n{ratios}</theme>\n')
+    + ''.join(f'   <colorScheme name="{n}">\n      <variables>\n         <fxFile>{f}</fxFile>\n         <fxColor>{c}</fxColor>\n      </variables>\n   </colorScheme>\n' for n, _, f, c in EFFECTS)
+    + f'   <view name="all">\n{sounds}   </view>\n{ratios}</theme>\n')
 open('capabilities.xml', 'w').write('<themeCapabilities>\n   <themeName>Batocera Club Reloaded</themeName>\n'
-    + ''.join(f'   <aspectRatio>{r}</aspectRatio>\n' for r in ALL) + '</themeCapabilities>\n')
+    + ''.join(f'   <aspectRatio>{r}</aspectRatio>\n' for r in ALL)
+    + ''.join(f'   <colorScheme name="{n}">\n      <label>{l}</label>\n   </colorScheme>\n'
+        for n, l, f, _ in sorted(EFFECTS, key=lambda e: e[2] != (chosen['staticEffect'] if chosen['staticEffect'] != 'no' else 'white')))
+    + ''.join(f'   <variant name="{n}">\n      <label>{l}</label>\n      <selectable>true</selectable>\n   </variant>\n' for n, _, l in VARIANTS) + '</themeCapabilities>\n')
 
 # ES-DE falls back to the root theme.xml when a system folder has none
 removed = 0

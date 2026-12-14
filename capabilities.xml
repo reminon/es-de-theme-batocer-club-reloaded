@@ -8,4 +8,40 @@
    <aspectRatio>19.5:9</aspectRatio>
    <aspectRatio>20:9</aspectRatio>
    <aspectRatio>21:9</aspectRatio>
+   <colorScheme name="none">
+      <label>No effect</label>
+   </colorScheme>
+   <colorScheme name="scanlines">
+      <label>Scanlines</label>
+   </colorScheme>
+   <colorScheme name="scanlines-fine">
+      <label>Fine scanlines</label>
+   </colorScheme>
+   <colorScheme name="scanlines-vertical">
+      <label>Vertical scanlines</label>
+   </colorScheme>
+   <colorScheme name="scanlines-vertical-fine">
+      <label>Fine vertical scanlines</label>
+   </colorScheme>
+   <colorScheme name="crt">
+      <label>CRT</label>
+   </colorScheme>
+   <colorScheme name="phosphor">
+      <label>Phosphor</label>
+   </colorScheme>
+   <colorScheme name="phosphor-plus">
+      <label>Phosphor plus</label>
+   </colorScheme>
+   <variant name="list">
+      <label>Game list</label>
+      <selectable>true</selectable>
+   </variant>
+   <variant name="carousel">
+      <label>Carousel</label>
+      <selectable>true</selectable>
+   </variant>
+   <variant name="grid">
+      <label>Grid</label>
+      <selectable>true</selectable>
+   </variant>
 </themeCapabilities>

@@ -92,14 +92,14 @@ Released: ${systemReleaseYear}</text>
          <pos>0.874479 0.891667</pos>
          <origin>0 0</origin>
          <size>0.116146 0.183333</size>
-         <path>./../../_inc/esde/anim/invader-system-16-10.json</path>
+         <path>./../../_inc/esde/anim/invader-359b7af8.json</path>
          <zIndex>100</zIndex>
       </animation>
       <animation name="snakervill">
          <pos>0.835208 0.0548148</pos>
          <origin>0 0</origin>
          <size>0.151042 0.272222</size>
-         <path>./../../_inc/esde/anim/snakervill-system-16-10.json</path>
+         <path>./../../_inc/esde/anim/snakervill-71db7979.json</path>
          <zIndex>150</zIndex>
       </animation>
       <image name="batocera">
@@ -115,7 +115,7 @@ Released: ${systemReleaseYear}</text>
          <pos>0.374479 0</pos>
          <origin>0 0</origin>
          <size>0.316667 0.177778</size>
-         <path>./../../_inc/esde/anim/lightbatocera-system-16-10.json</path>
+         <path>./../../_inc/esde/anim/lightbatocera-5c9295b1.json</path>
          <zIndex>120</zIndex>
       </animation>
       <image name="club">
@@ -131,7 +131,7 @@ Released: ${systemReleaseYear}</text>
          <pos>0.633333 0</pos>
          <origin>0 0</origin>
          <size>0.223958 0.201852</size>
-         <path>./../../_inc/esde/anim/lightclub-system-16-10.json</path>
+         <path>./../../_inc/esde/anim/lightclub-401dc4cf.json</path>
          <zIndex>110</zIndex>
       </animation>
       <systemstatus name="system-status">
@@ -142,7 +142,16 @@ Released: ${systemReleaseYear}</text>
          <entries>all</entries>
          <zIndex>9000</zIndex>
       </systemstatus>
+      <image name="fx">
+         <pos>0 0</pos>
+         <size>1 1</size>
+         <path>./../../_inc/${fxFile}.png</path>
+         <tile>true</tile>
+         <color>${fxColor}</color>
+         <zIndex>6000</zIndex>
+      </image>
    </view>
+   <variant name="list">
    <view name="gamelist">
       <image name="scratch">
          <pos>0.5 0.5</pos>
@@ -363,14 +372,14 @@ Released: ${systemReleaseYear}</text>
          <pos>0.874479 0.891667</pos>
          <origin>0 0</origin>
          <size>0.116146 0.183333</size>
-         <path>./../../_inc/esde/anim/invader-video-16-10.json</path>
+         <path>./../../_inc/esde/anim/invader-359b7af8.json</path>
          <zIndex>100</zIndex>
       </animation>
       <animation name="snakervill">
          <pos>0.835208 0.0548148</pos>
          <origin>0 0</origin>
          <size>0.151042 0.272222</size>
-         <path>./../../_inc/esde/anim/snakervill-video-16-10.json</path>
+         <path>./../../_inc/esde/anim/snakervill-71db7979.json</path>
          <zIndex>150</zIndex>
       </animation>
       <image name="batocera">
@@ -386,7 +395,7 @@ Released: ${systemReleaseYear}</text>
          <pos>0.374479 0</pos>
          <origin>0 0</origin>
          <size>0.316667 0.177778</size>
-         <path>./../../_inc/esde/anim/lightbatocera-video-16-10.json</path>
+         <path>./../../_inc/esde/anim/lightbatocera-5c9295b1.json</path>
          <zIndex>120</zIndex>
       </animation>
       <image name="club">
@@ -402,7 +411,7 @@ Released: ${systemReleaseYear}</text>
          <pos>0.633333 0</pos>
          <origin>0 0</origin>
          <size>0.223958 0.201852</size>
-         <path>./../../_inc/esde/anim/lightclub-video-16-10.json</path>
+         <path>./../../_inc/esde/anim/lightclub-401dc4cf.json</path>
          <zIndex>110</zIndex>
       </animation>
       <badges name="badges">
@@ -426,5 +435,565 @@ Released: ${systemReleaseYear}</text>
          <entries>all</entries>
          <zIndex>9000</zIndex>
       </systemstatus>
+      <image name="fx">
+         <pos>0 0</pos>
+         <size>1 1</size>
+         <path>./../../_inc/${fxFile}.png</path>
+         <tile>true</tile>
+         <color>${fxColor}</color>
+         <zIndex>6000</zIndex>
+      </image>
    </view>
+   </variant>
+   <variant name="carousel">
+   <view name="gamelist">
+      <image name="scratch">
+         <pos>0.5 0.5</pos>
+         <origin>0.5 0.5</origin>
+         <maxSize>2 1</maxSize>
+         <path>./../../_inc/images/glass_medium.png</path>
+         <zIndex>10000</zIndex>
+      </image>
+      <clock name="clock">
+         <pos>0.935 0.04</pos>
+         <fontPath>./../../_inc/fonts/gomarice_no_continue.ttf</fontPath>
+         <fontSize>0.03</fontSize>
+         <color>ffffff</color>
+      </clock>
+      <helpsystem name="help">
+         <pos>0.002 0.975</pos>
+         <fontPath>./../../_inc/fonts/gomarice_no_continue.ttf</fontPath>
+         <fontSize>0.0215</fontSize>
+         <textColor>ffffff</textColor>
+         <iconColor>ffffff</iconColor>
+      </helpsystem>
+      <image name="wallpaper">
+         <pos>0 0</pos>
+         <origin>0 0</origin>
+         <maxSize>2 1</maxSize>
+         <path>./../../_inc/images/underground.jpg</path>
+         <color>ffffff</color>
+         <colorEnd>ffffff</colorEnd>
+         <gradientType>vertical</gradientType>
+         <zIndex>0</zIndex>
+      </image>
+      <video name="wallpaperVideo">
+         <pos>0 0</pos>
+         <origin>0 0</origin>
+         <size>1 1</size>
+         <audio>false</audio>
+         <zIndex>1</zIndex>
+         <path>./../../_inc/images/underground.mp4</path>
+      </video>
+      <image name="mask">
+         <pos>0.64140625 0.5504166666666667</pos>
+         <origin>0.5 0.5</origin>
+         <size>0.6171875 0.6425</size>
+         <path>./../../_inc/images/mask.png</path>
+         <color>505050</color>
+         <zIndex>4</zIndex>
+      </image>
+      <image name="md_thumbnail">
+         <pos>0.82 0.41</pos>
+         <origin>0.5 0.5</origin>
+         <maxSize>0.2 0.32</maxSize>
+         <imageType>cover</imageType>
+         <zIndex>5</zIndex>
+      </image>
+      <image name="md_image">
+         <pos>0.64140625 0.5504166666666667</pos>
+         <origin>0.5 0.5</origin>
+         <size>0.6171875 0.6425</size>
+         <imageType>screenshot,titlescreen</imageType>
+         <default>./../../_inc/images/grid.jpg</default>
+         <color>909090</color>
+         <zIndex>2</zIndex>
+      </image>
+      <text name="md_lbl_releasedate">
+         <pos>0.38 0.63</pos>
+         <size>0.12 0.035</size>
+         <text>Released:</text>
+         <fontPath>./../../_inc/fonts/gomarice_no_continue.ttf</fontPath>
+         <fontSize>0.025</fontSize>
+         <color>7FABFE</color>
+         <zIndex>5</zIndex>
+      </text>
+      <text name="md_lbl_genre">
+         <pos>0.54 0.59</pos>
+         <size>0.12 0.035</size>
+         <text>Genre:</text>
+         <fontPath>./../../_inc/fonts/gomarice_no_continue.ttf</fontPath>
+         <fontSize>0.025</fontSize>
+         <color>7FABFE</color>
+         <zIndex>5</zIndex>
+      </text>
+      <text name="md_lbl_playcount">
+         <pos>0.570 0.63</pos>
+         <size>0.2 0.035</size>
+         <text>Play count:</text>
+         <fontPath>./../../_inc/fonts/gomarice_no_continue.ttf</fontPath>
+         <fontSize>0.025</fontSize>
+         <color>7FABFE</color>
+         <zIndex>5</zIndex>
+      </text>
+      <text name="md_genre">
+         <pos>0.6 0.59</pos>
+         <size>0.2 0.035</size>
+         <metadata>genre</metadata>
+         <fontPath>./../../_inc/fonts/gomarice_no_continue.ttf</fontPath>
+         <fontSize>0.025</fontSize>
+         <color>ffffff</color>
+         <zIndex>5</zIndex>
+      </text>
+      <text name="md_playcount">
+         <pos>0.702 0.63</pos>
+         <size>0.0375 0.035</size>
+         <metadata>playcount</metadata>
+         <fontPath>./../../_inc/fonts/gomarice_no_continue.ttf</fontPath>
+         <fontSize>0.025</fontSize>
+         <color>ffffff</color>
+         <zIndex>5</zIndex>
+      </text>
+      <text name="md_lbl_players">
+         <pos>0.38 0.59</pos>
+         <size>0.1 0.035</size>
+         <text>Players:</text>
+         <fontPath>./../../_inc/fonts/gomarice_no_continue.ttf</fontPath>
+         <fontSize>0.025</fontSize>
+         <color>7FABFE</color>
+         <zIndex>5</zIndex>
+      </text>
+      <text name="md_description">
+         <pos>0.38 0.69</pos>
+         <size>0.55 0.18</size>
+         <metadata>description</metadata>
+         <fontPath>./../../_inc/fonts/gomarice_no_continue.ttf</fontPath>
+         <fontSize>0.025</fontSize>
+         <color>ffffff</color>
+         <horizontalAlignment>left</horizontalAlignment>
+         <zIndex>5</zIndex>
+      </text>
+      <text name="md_players">
+         <pos>0.45 0.59</pos>
+         <size>0.0375 0.035</size>
+         <metadata>players</metadata>
+         <fontPath>./../../_inc/fonts/gomarice_no_continue.ttf</fontPath>
+         <fontSize>0.025</fontSize>
+         <color>ffffff</color>
+         <zIndex>5</zIndex>
+      </text>
+      <rating name="md_rating">
+         <pos>0.73 0.605</pos>
+         <size>0 0.065</size>
+         <filledPath>./../../_inc/images/star_filled.png</filledPath>
+         <unfilledPath>./../../_inc/images/star_empty.png</unfilledPath>
+         <zIndex>5</zIndex>
+      </rating>
+      <datetime name="md_releasedate">
+         <pos>0.485 0.63</pos>
+         <size>0.0750 0.035</size>
+         <metadata>releasedate</metadata>
+         <fontPath>./../../_inc/fonts/gomarice_no_continue.ttf</fontPath>
+         <fontSize>0.025</fontSize>
+         <color>ffffff</color>
+         <zIndex>5</zIndex>
+      </datetime>
+      <image name="line">
+         <pos>0.38 0.69</pos>
+         <origin>0 1</origin>
+         <size>0.55 0.0035</size>
+         <path>./../../_inc/white.png</path>
+         <color>ffffff</color>
+         <colorEnd>ffffff00</colorEnd>
+         <gradientType>vertical</gradientType>
+         <zIndex>5</zIndex>
+      </image>
+      <image name="backMdVideo">
+         <pos>0.54 0.415</pos>
+         <origin>0.5 0.5</origin>
+         <size>0.275 0.305</size>
+         <path>./../../_inc/white.png</path>
+         <color>000000</color>
+         <zIndex>2</zIndex>
+      </image>
+      <video name="md_video">
+         <pos>0.54 0.41</pos>
+         <origin>0.5 0.5</origin>
+         <size>0.275 0.305</size>
+         <delay>1</delay>
+         <zIndex>5</zIndex>
+         <imageType>screenshot,cover</imageType>
+      </video>
+      <image name="mdFrame">
+         <pos>0.38 0.235</pos>
+         <origin>0 0</origin>
+         <size>0.32 0.36</size>
+         <path>./../../_inc/images/mdFrame.png</path>
+         <zIndex>6</zIndex>
+      </image>
+      <image name="md_marquee">
+         <pos>0.415 0.535</pos>
+         <origin>0 1</origin>
+         <maxSize>0.12 0.05</maxSize>
+         <imageType>marquee</imageType>
+         <color>ffffffe6</color>
+         <zIndex>5</zIndex>
+      </image>
+      <carousel name="gamecarousel">
+         <type>verticalWheel</type>
+         <pos>0 0</pos>
+         <origin>0 0</origin>
+         <size>0.9 1</size>
+         <color>00000000</color>
+         <imageType>marquee</imageType>
+         <fontPath>./../../_inc/fonts/gomarice_no_continue.ttf</fontPath>
+         <textColor>f4affc</textColor>
+         <itemSize>0.200 0.160</itemSize>
+         <itemScale>1.4</itemScale>
+         <itemRotation>6.5</itemRotation>
+         <itemRotationOrigin>-4.1 0.5</itemRotationOrigin>
+         <itemsBeforeCenter>2</itemsBeforeCenter>
+         <itemsAfterCenter>2</itemsAfterCenter>
+         <itemHorizontalAlignment>left</itemHorizontalAlignment>
+         <wheelHorizontalAlignment>left</wheelHorizontalAlignment>
+         <zIndex>75</zIndex>
+      </carousel>
+      <image name="logo1">
+         <pos>0.2 0.02</pos>
+         <origin>0 0</origin>
+         <maxSize>0.15 0.11</maxSize>
+         <path>./../../_inc/logos/${artDir}-${lang}.svg</path>
+         <zIndex>10</zIndex>
+      </image>
+      <animation name="invader">
+         <pos>0.874479 0.891667</pos>
+         <origin>0 0</origin>
+         <size>0.116146 0.183333</size>
+         <path>./../../_inc/esde/anim/invader-359b7af8.json</path>
+         <zIndex>100</zIndex>
+      </animation>
+      <animation name="snakervill">
+         <pos>0.835208 0.0548148</pos>
+         <origin>0 0</origin>
+         <size>0.151042 0.272222</size>
+         <path>./../../_inc/esde/anim/snakervill-71db7979.json</path>
+         <zIndex>150</zIndex>
+      </animation>
+      <image name="batocera">
+         <pos>0 0</pos>
+         <size>1 1</size>
+         <path>./../../_inc/images/batocera.png</path>
+         <color>ffffff</color>
+         <colorEnd>ffffff</colorEnd>
+         <gradientType>vertical</gradientType>
+         <zIndex>140</zIndex>
+      </image>
+      <animation name="lightbatocera">
+         <pos>0.374479 0</pos>
+         <origin>0 0</origin>
+         <size>0.316667 0.177778</size>
+         <path>./../../_inc/esde/anim/lightbatocera-5c9295b1.json</path>
+         <zIndex>120</zIndex>
+      </animation>
+      <image name="club">
+         <pos>0 0</pos>
+         <size>1 1</size>
+         <path>./../../_inc/images/club.png</path>
+         <color>ffffff</color>
+         <colorEnd>ffffff</colorEnd>
+         <gradientType>vertical</gradientType>
+         <zIndex>130</zIndex>
+      </image>
+      <animation name="lightclub">
+         <pos>0.633333 0</pos>
+         <origin>0 0</origin>
+         <size>0.223958 0.201852</size>
+         <path>./../../_inc/esde/anim/lightclub-401dc4cf.json</path>
+         <zIndex>110</zIndex>
+      </animation>
+      <badges name="badges">
+         <pos>0.339 0.31</pos>
+         <origin>0 0</origin>
+         <size>0.031 0.5</size>
+         <direction>column</direction>
+         <lines>5</lines>
+         <itemsPerLine>1</itemsPerLine>
+         <customBadgeIcon badge="manual">./../../_inc/images/book.png</customBadgeIcon>
+         <customBadgeIcon badge="favorite">./../../_inc/images/Contest.png</customBadgeIcon>
+         <customBadgeIcon badge="kidgame">./../../_inc/images/kid.png</customBadgeIcon>
+         <slots>manual,completed,favorite,kidgame,altemulator</slots>
+         <zIndex>5</zIndex>
+      </badges>
+      <systemstatus name="system-status">
+         <pos>0.995 0.008</pos>
+         <origin>1 0</origin>
+         <height>0.028</height>
+         <color>ffffff</color>
+         <entries>all</entries>
+         <zIndex>9000</zIndex>
+      </systemstatus>
+      <image name="fx">
+         <pos>0 0</pos>
+         <size>1 1</size>
+         <path>./../../_inc/${fxFile}.png</path>
+         <tile>true</tile>
+         <color>${fxColor}</color>
+         <zIndex>6000</zIndex>
+      </image>
+   </view>
+   </variant>
+   <variant name="grid">
+   <view name="gamelist">
+      <image name="scratch">
+         <pos>0.5 0.5</pos>
+         <origin>0.5 0.5</origin>
+         <maxSize>2 1</maxSize>
+         <path>./../../_inc/images/glass_medium.png</path>
+         <zIndex>10000</zIndex>
+      </image>
+      <clock name="clock">
+         <pos>0.935 0.04</pos>
+         <fontPath>./../../_inc/fonts/gomarice_no_continue.ttf</fontPath>
+         <fontSize>0.03</fontSize>
+         <color>ffffff</color>
+      </clock>
+      <helpsystem name="help">
+         <pos>0.002 0.975</pos>
+         <fontPath>./../../_inc/fonts/gomarice_no_continue.ttf</fontPath>
+         <fontSize>0.0215</fontSize>
+         <textColor>ffffff</textColor>
+         <iconColor>ffffff</iconColor>
+      </helpsystem>
+      <image name="wallpaper">
+         <pos>0 0</pos>
+         <origin>0 0</origin>
+         <maxSize>2 1</maxSize>
+         <path>./../../_inc/images/underground.jpg</path>
+         <color>ffffff</color>
+         <colorEnd>ffffff</colorEnd>
+         <gradientType>vertical</gradientType>
+         <zIndex>0</zIndex>
+      </image>
+      <video name="wallpaperVideo">
+         <pos>0 0</pos>
+         <origin>0 0</origin>
+         <size>1 1</size>
+         <audio>false</audio>
+         <zIndex>1</zIndex>
+         <path>./../../_inc/images/underground.mp4</path>
+      </video>
+      <text name="md_lbl_releasedate">
+         <pos>0.01 0.62</pos>
+         <size>0.12 0.035</size>
+         <text>Released:</text>
+         <fontPath>./../../_inc/fonts/gomarice_no_continue.ttf</fontPath>
+         <fontSize>0.025</fontSize>
+         <color>7FABFE</color>
+         <zIndex>5</zIndex>
+      </text>
+      <text name="md_lbl_genre">
+         <pos>0.01 0.68</pos>
+         <size>0.12 0.035</size>
+         <text>Genre:</text>
+         <fontPath>./../../_inc/fonts/gomarice_no_continue.ttf</fontPath>
+         <fontSize>0.025</fontSize>
+         <color>7FABFE</color>
+         <zIndex>5</zIndex>
+      </text>
+      <text name="md_lbl_playcount">
+         <pos>0.01 0.8</pos>
+         <size>0.2 0.035</size>
+         <text>Play count:</text>
+         <fontPath>./../../_inc/fonts/gomarice_no_continue.ttf</fontPath>
+         <fontSize>0.025</fontSize>
+         <color>7FABFE</color>
+         <zIndex>5</zIndex>
+      </text>
+      <text name="md_genre">
+         <pos>0.06 0.68</pos>
+         <size>0.245 0.035</size>
+         <metadata>genre</metadata>
+         <fontPath>./../../_inc/fonts/gomarice_no_continue.ttf</fontPath>
+         <fontSize>0.025</fontSize>
+         <color>ffffff</color>
+         <zIndex>5</zIndex>
+      </text>
+      <text name="md_playcount">
+         <pos>0.147 0.8</pos>
+         <size>0.0375 0.035</size>
+         <metadata>playcount</metadata>
+         <fontPath>./../../_inc/fonts/gomarice_no_continue.ttf</fontPath>
+         <fontSize>0.025</fontSize>
+         <color>ffffff</color>
+         <zIndex>5</zIndex>
+      </text>
+      <text name="md_lbl_players">
+         <pos>0.01 0.74</pos>
+         <size>0.1 0.035</size>
+         <text>Players:</text>
+         <fontPath>./../../_inc/fonts/gomarice_no_continue.ttf</fontPath>
+         <fontSize>0.025</fontSize>
+         <color>7FABFE</color>
+         <zIndex>5</zIndex>
+      </text>
+      <text name="md_description">
+         <pos>0.157 0.2</pos>
+         <origin>0.5 0</origin>
+         <size>0.295 0.34</size>
+         <metadata>description</metadata>
+         <fontPath>./../../_inc/fonts/gomarice_no_continue.ttf</fontPath>
+         <fontSize>0.025</fontSize>
+         <color>ffffff</color>
+         <lineSpacing>1.36</lineSpacing>
+         <horizontalAlignment>left</horizontalAlignment>
+         <zIndex>50</zIndex>
+      </text>
+      <text name="md_players">
+         <pos>0.0775 0.74</pos>
+         <size>0.0375 0.035</size>
+         <metadata>players</metadata>
+         <fontPath>./../../_inc/fonts/gomarice_no_continue.ttf</fontPath>
+         <fontSize>0.025</fontSize>
+         <color>ffffff</color>
+         <zIndex>5</zIndex>
+      </text>
+      <rating name="md_rating">
+         <pos>0.157 0.9</pos>
+         <origin>0.5 0.5</origin>
+         <size>0 0.07</size>
+         <filledPath>./../../_inc/images/star_filled.png</filledPath>
+         <unfilledPath>./../../_inc/images/star_empty.png</unfilledPath>
+         <zIndex>5</zIndex>
+      </rating>
+      <datetime name="md_releasedate">
+         <pos>0.12 0.62</pos>
+         <size>0.0750 0.035</size>
+         <metadata>releasedate</metadata>
+         <fontPath>./../../_inc/fonts/gomarice_no_continue.ttf</fontPath>
+         <fontSize>0.025</fontSize>
+         <color>ffffff</color>
+         <zIndex>5</zIndex>
+      </datetime>
+      <image name="line">
+         <pos>0.157 0.2</pos>
+         <origin>0.5 1</origin>
+         <size>0.295 0.0035</size>
+         <path>./../../_inc/white.png</path>
+         <color>ffffff</color>
+         <colorEnd>ffffff00</colorEnd>
+         <gradientType>vertical</gradientType>
+         <zIndex>5</zIndex>
+      </image>
+      <image name="line2">
+         <pos>0.157 0.5415</pos>
+         <origin>0.5 0</origin>
+         <size>0.295 0.0035</size>
+         <path>./../../_inc/white.png</path>
+         <color>ffffff</color>
+         <colorEnd>ffffff00</colorEnd>
+         <gradientType>vertical</gradientType>
+         <zIndex>5</zIndex>
+      </image>
+      <image name="md_marquee">
+         <pos>0.157 0.07</pos>
+         <origin>0.5 0.5</origin>
+         <maxSize>0.2 0.11</maxSize>
+         <imageType>marquee</imageType>
+         <zIndex>50</zIndex>
+      </image>
+      <text name="md_name">
+         <pos>0.157 0.158</pos>
+         <origin>0.5 0.5</origin>
+         <size>0.295 0.02</size>
+         <metadata>name</metadata>
+         <fontPath>./../../_inc/fonts/NEON CLUB MUSIC_bold.otf</fontPath>
+         <fontSize>0.024</fontSize>
+         <color>ffa200</color>
+         <horizontalAlignment>center</horizontalAlignment>
+         <zIndex>50</zIndex>
+      </text>
+      <image name="mask">
+         <pos>0.64140625 0.5504166666666667</pos>
+         <origin>0.5 0.5</origin>
+         <size>0.6171875 0.6425</size>
+         <path>./../../_inc/images/mask.png</path>
+         <color>505050</color>
+         <zIndex>4</zIndex>
+      </image>
+      <grid name="gamegrid">
+         <pos>0.3322916666666667 0.2291666666666667</pos>
+         <size>0.6177083333333333 0.6425</size>
+         <imageType>cover,screenshot</imageType>
+         <itemSize>0.199236 0.31125</itemSize>
+         <itemSpacing>0.01 0.02</itemSpacing>
+         <itemScale>1.05</itemScale>
+         <selectorColor>46dcdc66</selectorColor>
+         <textColor>ffffff</textColor>
+         <fontPath>./../../_inc/fonts/gomarice_no_continue.ttf</fontPath>
+         <zIndex>5</zIndex>
+      </grid>
+      <animation name="invader">
+         <pos>0.874479 0.891667</pos>
+         <origin>0 0</origin>
+         <size>0.116146 0.183333</size>
+         <path>./../../_inc/esde/anim/invader-359b7af8.json</path>
+         <zIndex>100</zIndex>
+      </animation>
+      <animation name="snakervill">
+         <pos>0.835208 0.0548148</pos>
+         <origin>0 0</origin>
+         <size>0.151042 0.272222</size>
+         <path>./../../_inc/esde/anim/snakervill-71db7979.json</path>
+         <zIndex>150</zIndex>
+      </animation>
+      <image name="batocera">
+         <pos>0 0</pos>
+         <size>1 1</size>
+         <path>./../../_inc/images/batocera.png</path>
+         <color>ffffff</color>
+         <colorEnd>ffffff</colorEnd>
+         <gradientType>vertical</gradientType>
+         <zIndex>140</zIndex>
+      </image>
+      <animation name="lightbatocera">
+         <pos>0.374479 0</pos>
+         <origin>0 0</origin>
+         <size>0.316667 0.177778</size>
+         <path>./../../_inc/esde/anim/lightbatocera-5c9295b1.json</path>
+         <zIndex>120</zIndex>
+      </animation>
+      <image name="club">
+         <pos>0 0</pos>
+         <size>1 1</size>
+         <path>./../../_inc/images/club.png</path>
+         <color>ffffff</color>
+         <colorEnd>ffffff</colorEnd>
+         <gradientType>vertical</gradientType>
+         <zIndex>130</zIndex>
+      </image>
+      <animation name="lightclub">
+         <pos>0.633333 0</pos>
+         <origin>0 0</origin>
+         <size>0.223958 0.201852</size>
+         <path>./../../_inc/esde/anim/lightclub-401dc4cf.json</path>
+         <zIndex>110</zIndex>
+      </animation>
+      <systemstatus name="system-status">
+         <pos>0.995 0.008</pos>
+         <origin>1 0</origin>
+         <height>0.028</height>
+         <color>ffffff</color>
+         <entries>all</entries>
+         <zIndex>9000</zIndex>
+      </systemstatus>
+      <image name="fx">
+         <pos>0 0</pos>
+         <size>1 1</size>
+         <path>./../../_inc/${fxFile}.png</path>
+         <tile>true</tile>
+         <color>${fxColor}</color>
+         <zIndex>6000</zIndex>
+      </image>
+   </view>
+   </variant>
 </theme>

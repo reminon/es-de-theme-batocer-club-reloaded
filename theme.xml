@@ -5,6 +5,54 @@
       <systemReleaseYear>-</systemReleaseYear>
    </variables>
    <include>./_inc/esde/systems/${system.theme}.xml</include>
+   <colorScheme name="none">
+      <variables>
+         <fxFile>white</fxFile>
+         <fxColor>ffffff00</fxColor>
+      </variables>
+   </colorScheme>
+   <colorScheme name="scanlines">
+      <variables>
+         <fxFile>scanlines</fxFile>
+         <fxColor>ffffffff</fxColor>
+      </variables>
+   </colorScheme>
+   <colorScheme name="scanlines-fine">
+      <variables>
+         <fxFile>scanlinesFine</fxFile>
+         <fxColor>ffffffff</fxColor>
+      </variables>
+   </colorScheme>
+   <colorScheme name="scanlines-vertical">
+      <variables>
+         <fxFile>scanlinesVertical</fxFile>
+         <fxColor>ffffffff</fxColor>
+      </variables>
+   </colorScheme>
+   <colorScheme name="scanlines-vertical-fine">
+      <variables>
+         <fxFile>scanlinesVerticalFine</fxFile>
+         <fxColor>ffffffff</fxColor>
+      </variables>
+   </colorScheme>
+   <colorScheme name="crt">
+      <variables>
+         <fxFile>crt</fxFile>
+         <fxColor>ffffff90</fxColor>
+      </variables>
+   </colorScheme>
+   <colorScheme name="phosphor">
+      <variables>
+         <fxFile>phosphore</fxFile>
+         <fxColor>ffffffff</fxColor>
+      </variables>
+   </colorScheme>
+   <colorScheme name="phosphor-plus">
+      <variables>
+         <fxFile>phosphorePlus</fxFile>
+         <fxColor>ffffffff</fxColor>
+      </variables>
+   </colorScheme>
    <view name="all">
       <sound name="systembrowse">
          <path>./_inc/wheel.wav</path>
