@@ -110,7 +110,7 @@ def convert(view, d, name):
             'secondaryColor', 'selectorImagePath', 'horizontalMargin') + [('horizontalAlignment', d.get('alignment')),
             ('lineSpacing', ls)] + [('zIndex', d.get('zIndex', 20))])
     if t == 'image':
-        if name == 'logo':
+        if name in ('logo', 'logo1'):
             if view == 'system': return ''
             return el('image', name, geo(d) + [('path', './_inc/logos/${artDir}.png'), ('default', './${artDir}/_inc/system.png')] + z)
         if name in MEDIA:

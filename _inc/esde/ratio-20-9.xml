@@ -670,7 +670,8 @@ Released: ${systemReleaseYear}</text>
          <pos>0.26 0.02</pos>
          <origin>0 0</origin>
          <maxSize>0.12 0.11</maxSize>
-         <path>./../../_inc/logos/${artDir}-${lang}.svg</path>
+         <path>./../../_inc/logos/${artDir}.png</path>
+         <default>./../../${artDir}/_inc/system.png</default>
          <zIndex>10</zIndex>
       </image>
       <animation name="invader">
