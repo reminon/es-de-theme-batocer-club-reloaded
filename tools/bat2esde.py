@@ -242,7 +242,7 @@ def layout(view, sel):
         body = body.replace('<slots>', icons.lstrip() + '\n         <slots>')
     # themed replacement for Batocera's battery indicator
     body += el('systemstatus', 'system-status', [('pos', '0.995 0.008'), ('origin', '1 0'), ('height', '0.028'),
-        ('color', 'ffffff'), ('entries', 'all'), ('zIndex', 9000)])
+        ('color', 'ffffff'), ('entries', 'all')])
     esde = 'system' if view == 'system' else 'gamelist'
     return f'   <view name="{esde}">\n{body}   </view>\n'
 

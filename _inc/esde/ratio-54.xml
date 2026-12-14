@@ -122,7 +122,6 @@ Released: ${systemReleaseYear}</text>
          <height>0.028</height>
          <color>ffffff</color>
          <entries>all</entries>
-         <zIndex>9000</zIndex>
       </systemstatus>
       <image name="fx">
          <pos>0 0</pos>
@@ -408,7 +407,6 @@ Released: ${systemReleaseYear}</text>
          <height>0.028</height>
          <color>ffffff</color>
          <entries>all</entries>
-         <zIndex>9000</zIndex>
       </systemstatus>
       <image name="fx">
          <pos>0 0</pos>
@@ -688,7 +686,6 @@ Released: ${systemReleaseYear}</text>
          <height>0.028</height>
          <color>ffffff</color>
          <entries>all</entries>
-         <zIndex>9000</zIndex>
       </systemstatus>
       <image name="fx">
          <pos>0 0</pos>
@@ -924,7 +921,6 @@ Released: ${systemReleaseYear}</text>
          <height>0.028</height>
          <color>ffffff</color>
          <entries>all</entries>
-         <zIndex>9000</zIndex>
       </systemstatus>
       <image name="fx">
          <pos>0 0</pos>
