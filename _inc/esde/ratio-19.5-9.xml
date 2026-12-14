@@ -122,20 +122,19 @@ Released: ${systemReleaseYear}</text>
          <gradientType>vertical</gradientType>
          <zIndex>8</zIndex>
       </image>
-      <animation name="invader">
-         <pos>0.807265 0.816667</pos>
-         <origin>0 0</origin>
-         <size>0.0952993 0.183333</size>
-         <path>./../../_inc/esde/anim/invader-c29a1b47.json</path>
+      <image name="invader">
+         <pos>0.0897436 0</pos>
+         <size>0.820513 1</size>
+         <path>./../../_inc/images/invader.png</path>
+         <color>ffffff</color>
          <zIndex>100</zIndex>
-      </animation>
-      <animation name="snakervill">
-         <pos>0.752137 -0.00925926</pos>
-         <origin>0 0</origin>
-         <size>0.104273 0.24537</size>
-         <path>./../../_inc/esde/anim/snakervill-1b88e1d6.json</path>
+      </image>
+      <image name="snakervill">
+         <pos>0.0897436 0</pos>
+         <size>0.820513 1</size>
+         <path>./../../_inc/images/snakervill.png</path>
          <zIndex>150</zIndex>
-      </animation>
+      </image>
       <image name="batocera">
          <pos>0.0897436 0</pos>
          <size>0.820513 1</size>
@@ -145,13 +144,15 @@ Released: ${systemReleaseYear}</text>
          <gradientType>vertical</gradientType>
          <zIndex>140</zIndex>
       </image>
-      <animation name="lightbatocera">
-         <pos>0.397008 0</pos>
-         <origin>0 0</origin>
-         <size>0.259829 0.177778</size>
-         <path>./../../_inc/esde/anim/lightbatocera-e84bfb23.json</path>
+      <image name="lightbatocera">
+         <pos>0.0897436 0</pos>
+         <size>0.820513 1</size>
+         <path>./../../_inc/images/lightbatocera.png</path>
+         <color>ffff00</color>
+         <colorEnd>ffff00</colorEnd>
+         <gradientType>vertical</gradientType>
          <zIndex>120</zIndex>
-      </animation>
+      </image>
       <image name="club">
          <pos>0.0897436 0</pos>
          <size>0.820513 1</size>
@@ -161,13 +162,14 @@ Released: ${systemReleaseYear}</text>
          <gradientType>vertical</gradientType>
          <zIndex>130</zIndex>
       </image>
-      <animation name="lightclub">
-         <pos>0.609401 0</pos>
-         <origin>0 0</origin>
-         <size>0.18376 0.201852</size>
-         <path>./../../_inc/esde/anim/lightclub-8f577709.json</path>
+      <image name="lightclub">
+         <pos>0.0897436 0</pos>
+         <size>0.820513 1</size>
+         <path>./../../_inc/images/lightclub.png</path>
+         <color>46dddd</color>
+         <colorEnd>46dddd</colorEnd>
          <zIndex>110</zIndex>
-      </animation>
+      </image>
       <systemstatus name="system-status">
          <pos>0.995 0.008</pos>
          <origin>1 0</origin>
@@ -438,20 +440,19 @@ Released: ${systemReleaseYear}</text>
          <gradientType>vertical</gradientType>
          <zIndex>8</zIndex>
       </image>
-      <animation name="invader">
-         <pos>0.807265 0.816667</pos>
-         <origin>0 0</origin>
-         <size>0.0952993 0.183333</size>
-         <path>./../../_inc/esde/anim/invader-c29a1b47.json</path>
+      <image name="invader">
+         <pos>0.0897436 0</pos>
+         <size>0.820513 1</size>
+         <path>./../../_inc/images/invader.png</path>
+         <color>ffffff</color>
          <zIndex>100</zIndex>
-      </animation>
-      <animation name="snakervill">
-         <pos>0.752137 -0.00925926</pos>
-         <origin>0 0</origin>
-         <size>0.104273 0.24537</size>
-         <path>./../../_inc/esde/anim/snakervill-1b88e1d6.json</path>
+      </image>
+      <image name="snakervill">
+         <pos>0.0897436 0</pos>
+         <size>0.820513 1</size>
+         <path>./../../_inc/images/snakervill.png</path>
          <zIndex>150</zIndex>
-      </animation>
+      </image>
       <image name="batocera">
          <pos>0.0897436 0</pos>
          <size>0.820513 1</size>
@@ -461,13 +462,15 @@ Released: ${systemReleaseYear}</text>
          <gradientType>vertical</gradientType>
          <zIndex>140</zIndex>
       </image>
-      <animation name="lightbatocera">
-         <pos>0.397008 0</pos>
-         <origin>0 0</origin>
-         <size>0.259829 0.177778</size>
-         <path>./../../_inc/esde/anim/lightbatocera-e84bfb23.json</path>
+      <image name="lightbatocera">
+         <pos>0.0897436 0</pos>
+         <size>0.820513 1</size>
+         <path>./../../_inc/images/lightbatocera.png</path>
+         <color>ffff00</color>
+         <colorEnd>ffff00</colorEnd>
+         <gradientType>vertical</gradientType>
          <zIndex>120</zIndex>
-      </animation>
+      </image>
       <image name="club">
          <pos>0.0897436 0</pos>
          <size>0.820513 1</size>
@@ -477,13 +480,14 @@ Released: ${systemReleaseYear}</text>
          <gradientType>vertical</gradientType>
          <zIndex>130</zIndex>
       </image>
-      <animation name="lightclub">
-         <pos>0.609401 0</pos>
-         <origin>0 0</origin>
-         <size>0.18376 0.201852</size>
-         <path>./../../_inc/esde/anim/lightclub-8f577709.json</path>
+      <image name="lightclub">
+         <pos>0.0897436 0</pos>
+         <size>0.820513 1</size>
+         <path>./../../_inc/images/lightclub.png</path>
+         <color>46dddd</color>
+         <colorEnd>46dddd</colorEnd>
          <zIndex>110</zIndex>
-      </animation>
+      </image>
       <badges name="badges">
          <pos>0.367897 0.31</pos>
          <origin>0 0</origin>
@@ -762,20 +766,19 @@ Released: ${systemReleaseYear}</text>
          <gradientType>vertical</gradientType>
          <zIndex>8</zIndex>
       </image>
-      <animation name="invader">
-         <pos>0.807265 0.816667</pos>
-         <origin>0 0</origin>
-         <size>0.0952993 0.183333</size>
-         <path>./../../_inc/esde/anim/invader-c29a1b47.json</path>
+      <image name="invader">
+         <pos>0.0897436 0</pos>
+         <size>0.820513 1</size>
+         <path>./../../_inc/images/invader.png</path>
+         <color>ffffff</color>
          <zIndex>100</zIndex>
-      </animation>
-      <animation name="snakervill">
-         <pos>0.752137 -0.00925926</pos>
-         <origin>0 0</origin>
-         <size>0.104273 0.24537</size>
-         <path>./../../_inc/esde/anim/snakervill-1b88e1d6.json</path>
+      </image>
+      <image name="snakervill">
+         <pos>0.0897436 0</pos>
+         <size>0.820513 1</size>
+         <path>./../../_inc/images/snakervill.png</path>
          <zIndex>150</zIndex>
-      </animation>
+      </image>
       <image name="batocera">
          <pos>0.0897436 0</pos>
          <size>0.820513 1</size>
@@ -785,13 +788,15 @@ Released: ${systemReleaseYear}</text>
          <gradientType>vertical</gradientType>
          <zIndex>140</zIndex>
       </image>
-      <animation name="lightbatocera">
-         <pos>0.397008 0</pos>
-         <origin>0 0</origin>
-         <size>0.259829 0.177778</size>
-         <path>./../../_inc/esde/anim/lightbatocera-e84bfb23.json</path>
+      <image name="lightbatocera">
+         <pos>0.0897436 0</pos>
+         <size>0.820513 1</size>
+         <path>./../../_inc/images/lightbatocera.png</path>
+         <color>ffff00</color>
+         <colorEnd>ffff00</colorEnd>
+         <gradientType>vertical</gradientType>
          <zIndex>120</zIndex>
-      </animation>
+      </image>
       <image name="club">
          <pos>0.0897436 0</pos>
          <size>0.820513 1</size>
@@ -801,13 +806,14 @@ Released: ${systemReleaseYear}</text>
          <gradientType>vertical</gradientType>
          <zIndex>130</zIndex>
       </image>
-      <animation name="lightclub">
-         <pos>0.609401 0</pos>
-         <origin>0 0</origin>
-         <size>0.18376 0.201852</size>
-         <path>./../../_inc/esde/anim/lightclub-8f577709.json</path>
+      <image name="lightclub">
+         <pos>0.0897436 0</pos>
+         <size>0.820513 1</size>
+         <path>./../../_inc/images/lightclub.png</path>
+         <color>46dddd</color>
+         <colorEnd>46dddd</colorEnd>
          <zIndex>110</zIndex>
-      </animation>
+      </image>
       <badges name="badges">
          <pos>0.367897 0.31</pos>
          <origin>0 0</origin>
@@ -1055,20 +1061,19 @@ Released: ${systemReleaseYear}</text>
          <gradientType>vertical</gradientType>
          <zIndex>8</zIndex>
       </image>
-      <animation name="invader">
-         <pos>0.807265 0.816667</pos>
-         <origin>0 0</origin>
-         <size>0.0952993 0.183333</size>
-         <path>./../../_inc/esde/anim/invader-c29a1b47.json</path>
+      <image name="invader">
+         <pos>0.0897436 0</pos>
+         <size>0.820513 1</size>
+         <path>./../../_inc/images/invader.png</path>
+         <color>ffffff</color>
          <zIndex>100</zIndex>
-      </animation>
-      <animation name="snakervill">
-         <pos>0.752137 -0.00925926</pos>
-         <origin>0 0</origin>
-         <size>0.104273 0.24537</size>
-         <path>./../../_inc/esde/anim/snakervill-1b88e1d6.json</path>
+      </image>
+      <image name="snakervill">
+         <pos>0.0897436 0</pos>
+         <size>0.820513 1</size>
+         <path>./../../_inc/images/snakervill.png</path>
          <zIndex>150</zIndex>
-      </animation>
+      </image>
       <image name="batocera">
          <pos>0.0897436 0</pos>
          <size>0.820513 1</size>
@@ -1078,13 +1083,15 @@ Released: ${systemReleaseYear}</text>
          <gradientType>vertical</gradientType>
          <zIndex>140</zIndex>
       </image>
-      <animation name="lightbatocera">
-         <pos>0.397008 0</pos>
-         <origin>0 0</origin>
-         <size>0.259829 0.177778</size>
-         <path>./../../_inc/esde/anim/lightbatocera-e84bfb23.json</path>
+      <image name="lightbatocera">
+         <pos>0.0897436 0</pos>
+         <size>0.820513 1</size>
+         <path>./../../_inc/images/lightbatocera.png</path>
+         <color>ffff00</color>
+         <colorEnd>ffff00</colorEnd>
+         <gradientType>vertical</gradientType>
          <zIndex>120</zIndex>
-      </animation>
+      </image>
       <image name="club">
          <pos>0.0897436 0</pos>
          <size>0.820513 1</size>
@@ -1094,13 +1101,14 @@ Released: ${systemReleaseYear}</text>
          <gradientType>vertical</gradientType>
          <zIndex>130</zIndex>
       </image>
-      <animation name="lightclub">
-         <pos>0.609401 0</pos>
-         <origin>0 0</origin>
-         <size>0.18376 0.201852</size>
-         <path>./../../_inc/esde/anim/lightclub-8f577709.json</path>
+      <image name="lightclub">
+         <pos>0.0897436 0</pos>
+         <size>0.820513 1</size>
+         <path>./../../_inc/images/lightclub.png</path>
+         <color>46dddd</color>
+         <colorEnd>46dddd</colorEnd>
          <zIndex>110</zIndex>
-      </animation>
+      </image>
       <systemstatus name="system-status">
          <pos>0.995 0.008</pos>
          <origin>1 0</origin>

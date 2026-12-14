@@ -5,7 +5,10 @@ import argparse, base64, hashlib, io, json, math, os, re, shutil, subprocess, sy
 from xml.sax.saxutils import escape
 from PIL import Image, ImageChops
 
-ap = argparse.ArgumentParser(); ap.add_argument('--set', action='append', default=[]); a = ap.parse_args()
+ap = argparse.ArgumentParser(); ap.add_argument('--set', action='append', default=[])
+# off by default: on ES-DE 3.5.0 for Android every Lottie layer drew the invader art
+ap.add_argument('--lottie', action='store_true'); a = ap.parse_args()
+ANIMATE = a.lottie
 SRC = 'theme.batocera.xml'
 if not os.path.exists(SRC): os.rename('theme.xml', SRC)
 raw = open(SRC, encoding='utf-8-sig').read()
@@ -170,6 +173,7 @@ def track_value(t, track):
     return a + (b - a) * ph
 
 def lottie(name, key, d):
+    if not ANIMATE: return None
     tracks = [t for t in d.get('_loop', []) if t.get('property') in LOOPABLE and float(t['duration']) >= 1000 / FPS]
     path = d.get('path', '')
     if not tracks or d['_type'] != 'image' or not os.path.exists(path): return None
