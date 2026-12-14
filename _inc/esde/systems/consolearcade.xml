@@ -1,5 +1,7 @@
 <theme>
    <variables>
       <artDir>arcade</artDir>
+      <systemManufacturer>Various</systemManufacturer>
+      <systemReleaseYear>Various</systemReleaseYear>
    </variables>
 </theme>

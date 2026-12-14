@@ -1,5 +1,7 @@
 <theme>
    <variables>
       <artDir>windows</artDir>
+      <systemManufacturer>Microsoft</systemManufacturer>
+      <systemReleaseYear>1998</systemReleaseYear>
    </variables>
 </theme>

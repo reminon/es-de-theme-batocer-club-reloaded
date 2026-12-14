@@ -1,5 +1,7 @@
 <theme>
    <variables>
       <artDir>atarixegs</artDir>
+      <systemManufacturer>Atari</systemManufacturer>
+      <systemReleaseYear>1987</systemReleaseYear>
    </variables>
 </theme>

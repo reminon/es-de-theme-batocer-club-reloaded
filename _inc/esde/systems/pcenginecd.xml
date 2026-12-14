@@ -1,5 +1,7 @@
 <theme>
    <variables>
       <artDir>pce-cd</artDir>
+      <systemManufacturer>NEC</systemManufacturer>
+      <systemReleaseYear>1988</systemReleaseYear>
    </variables>
 </theme>

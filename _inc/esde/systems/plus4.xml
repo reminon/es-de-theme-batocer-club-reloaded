@@ -1,5 +1,7 @@
 <theme>
    <variables>
       <artDir>cplus4</artDir>
+      <systemManufacturer>Commodore</systemManufacturer>
+      <systemReleaseYear>1984</systemReleaseYear>
    </variables>
 </theme>

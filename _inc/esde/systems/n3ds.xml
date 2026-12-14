@@ -1,5 +1,7 @@
 <theme>
    <variables>
       <artDir>3ds</artDir>
+      <systemManufacturer>Nintendo</systemManufacturer>
+      <systemReleaseYear>2011</systemReleaseYear>
    </variables>
 </theme>

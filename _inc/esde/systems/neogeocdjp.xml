@@ -1,5 +1,7 @@
 <theme>
    <variables>
       <artDir>neogeocd</artDir>
+      <systemManufacturer>SNK</systemManufacturer>
+      <systemReleaseYear>1994</systemReleaseYear>
    </variables>
 </theme>

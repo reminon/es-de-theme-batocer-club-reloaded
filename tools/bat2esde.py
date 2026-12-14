@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Convert the Batocera Club Reloaded theme.xml into an ES-DE theme (run from theme root).
    --set name=value picks a Batocera subset option (default: first listed)."""
-import argparse, os, re, sys, xml.etree.ElementTree as ET
+import argparse, base64, io, json, math, os, re, shutil, sys, xml.etree.ElementTree as ET
 from xml.sax.saxutils import escape
+from PIL import Image, ImageChops
 
 ap = argparse.ArgumentParser(); ap.add_argument('--set', action='append', default=[]); a = ap.parse_args()
 SRC = 'theme.batocera.xml'
@@ -37,7 +38,10 @@ def flatten(view, sel):
             for n in (x.strip() for x in el.get('name').split(',')):
                 d = out.setdefault((el.tag, n), {'_type': el.tag})
                 for p in el:
-                    if p.tag == 'storyboard': skipped.add('storyboard animations'); continue
+                    if p.tag == 'storyboard':
+                        if active(p, sel) and not p.get('event'):
+                            d['_loop'] = [dict(x.attrib) for x in p if x.get('repeat') == 'forever']
+                        skipped.add('one-shot and view-event animations'); continue
                     if not active(p, sel): continue
                     val = (p.text or '').strip()
                     for k, r in VARS.items(): val = val.replace('${%s}' % k, r)
@@ -104,6 +108,9 @@ def convert(view, d, name):
     if t == 'text':
         if name in LABELS: return el('text', name, geo(d) + [('text', LABELS[name])] + text_style(d) + z)
         if name in META: return el('text', name, geo(d) + [('metadata', META[name])] + text_style(d) + z)
+        if name == 'systemText':
+            body = 'Manufacturer: ${systemManufacturer}\nReleased: ${systemReleaseYear}'
+            return el('text', name, geo(d) + [('text', body)] + text_style(d) + z)
         if name == 'systemInfo': return el('text', name, geo(d) + [('systemdata', 'gamecount')] + text_style(d) + z)
     if t == 'datetime' and name == 'md_releasedate':
         return el('datetime', name, geo(d) + [('metadata', 'releasedate')] + text_style(d) + z)
@@ -117,6 +124,76 @@ def convert(view, d, name):
     skipped.add(f'{view}: {t} {name}')
     return ''
 
+# ES-DE has no storyboards, so looping ones become Lottie files with the artwork embedded
+LOOPABLE = ('opacity', 'color', 'offsetX', 'offsetY')
+FPS, SCREEN = 50, (1920, 1080)
+
+def track_value(t, track):
+    """Value of one autoreversing track at time t in ms."""
+    dur = float(track['duration']); ph = (t % (2 * dur)) / dur
+    ph = ph if ph <= 1 else 2 - ph
+    if track.get('mode', '').startswith('easeIn'): ph *= ph
+    prop = track['property']
+    if prop == 'color':  # these sources only change the tint's alpha
+        a, b = 1.0, int(track['to'][6:8] or 'ff', 16) / 255
+    else:
+        a, b = float(track.get('from', 1 if prop == 'opacity' else 0)), float(track['to'])
+    return a + (b - a) * ph
+
+def lottie(name, key, d):
+    tracks = [t for t in d.get('_loop', []) if t.get('property') in LOOPABLE and float(t['duration']) >= 1000 / FPS]
+    path = d.get('path', '')
+    if not tracks or d['_type'] != 'image' or not os.path.exists(path): return None
+    img = Image.open(path).convert('RGBA')
+    color = d.get('color')
+    if color:
+        rgba = tuple(int(color[i:i + 2], 16) for i in range(0, len(color), 2))
+        img = ImageChops.multiply(img, Image.new('RGBA', img.size, (rgba + (255,))[:4]))
+    box = img.getchannel('A').getbbox()
+    if not box: return None
+    crop = img.crop(box)
+    cycle = math.lcm(*(int(2 * float(t['duration'])) for t in tracks))
+    frames = max(1, round(cycle * FPS / 1000))
+    def amp(prop, size):
+        return max([math.ceil(abs(float(t['to'])) * size) for t in tracks if t['property'] == prop] or [0])
+    padx, pady = amp('offsetX', SCREEN[0]), amp('offsetY', SCREEN[1])
+    size_on_screen = num(d.get('size', '1 1'))
+    # artwork is authored full screen; (bw, bh) is the cropped art in 1920x1080 pixels
+    sx, sy = size_on_screen[0] * SCREEN[0] / img.width, size_on_screen[1] * SCREEN[1] / img.height
+    bw, bh = round(crop.width * sx), round(crop.height * sy)
+    crop = crop.resize((bw, bh))
+    W, H = bw + 2 * padx, bh + 2 * pady
+    buf = io.BytesIO(); crop.save(buf, 'PNG')
+    opac, place = [], []
+    for f in range(frames + 1):
+        t = f * 1000 / FPS
+        o, dx, dy = 1.0, 0.0, 0.0
+        for tr in tracks:
+            v = track_value(t, tr)
+            if tr['property'] in ('opacity', 'color'): o *= v
+            elif tr['property'] == 'offsetX': dx = v * SCREEN[0]
+            else: dy = v * SCREEN[1]
+        opac.append([round(100 * o, 2)]); place.append([round(padx + dx, 2), round(pady + dy, 2), 0])
+    def keys(vals):
+        k = [{'t': i, 's': v, 'e': vals[i + 1], 'i': {'x': [1], 'y': [1]}, 'o': {'x': [0], 'y': [0]}}
+             for i, v in enumerate(vals[:-1])]
+        return {'a': 1, 'k': k + [{'t': frames}]}
+    still = lambda v: {'a': 0, 'k': v}
+    anim = {'v': '5.5.2', 'fr': FPS, 'ip': 0, 'op': frames, 'w': W, 'h': H,
+            'assets': [{'id': 'art', 'w': bw, 'h': bh, 'u': '', 'e': 1,
+                        'p': 'data:image/png;base64,' + base64.b64encode(buf.getvalue()).decode()}],
+            'layers': [{'ddd': 0, 'ty': 2, 'ind': 1, 'refId': 'art', 'ip': 0, 'op': frames, 'st': 0,
+                        'ks': {'o': keys(opac), 'p': keys(place), 'a': still([0, 0, 0]),
+                               's': still([100, 100, 100]), 'r': still(0)}}]}
+    os.makedirs('_inc/esde/anim', exist_ok=True)
+    out = f'_inc/esde/anim/{name}-{key}.json'
+    with open(out, 'w') as fh: json.dump(anim, fh, separators=(',', ':'))
+    pos, origin = num(d.get('pos', '0 0')), num(d.get('origin', '0 0'))
+    left = pos[0] - origin[0] * size_on_screen[0] + box[0] / img.width * size_on_screen[0] - padx / SCREEN[0]
+    top = pos[1] - origin[1] * size_on_screen[1] + box[1] / img.height * size_on_screen[1] - pady / SCREEN[1]
+    return el('animation', name, [('pos', f'{left:.6g} {top:.6g}'), ('origin', '0 0'),
+        ('size', f'{W / SCREEN[0]:.6g} {H / SCREEN[1]:.6g}'), ('path', './' + out), ('zIndex', d.get('zIndex', 10))])
+
 def layout(view, sel):
     els = flatten(view, sel)
     # Batocera styles date/rating fields through <text> groups; carry that onto the typed element
@@ -124,13 +201,17 @@ def layout(view, sel):
         if tag in ('datetime', 'rating') and ('text', n) in els:
             style = els.pop(('text', n))
             els[(tag, n)] = {**{k: v for k, v in style.items() if k in ('fontPath', 'fontSize', 'color')}, **els[(tag, n)]}
-    body = ''.join(convert(view, d, n) for (_, n), d in els.items())
+    key = next(k for k, v in RATIOS.items() if v == sel['screenRatio']).replace(':', '-')
+    body = ''.join(lottie(n, f'{view}-{key}', d) or convert(view, d, n) for (_, n), d in els.items())
     if view == 'video':
         body += el('badges', 'badges', [('pos', '0.339 0.31'), ('origin', '0 0'), ('size', '0.031 0.5'), ('direction', 'column'),
             ('lines', 5), ('itemsPerLine', 1), ('slots', 'manual,completed,favorite,kidgame,altemulator'), ('zIndex', 5)])
         icons = ''.join(f'\n         <customBadgeIcon badge="{b}">./_inc/images/{f}.png</customBadgeIcon>'
                         for b, f in (('manual', 'book'), ('favorite', 'Contest'), ('kidgame', 'kid')))
         body = body.replace('<slots>', icons.lstrip() + '\n         <slots>')
+    # themed replacement for Batocera's battery indicator
+    body += el('systemstatus', 'system-status', [('pos', '0.995 0.008'), ('origin', '1 0'), ('height', '0.028'),
+        ('color', 'ffffff'), ('entries', 'all'), ('zIndex', 9000)])
     esde = 'system' if view == 'system' else 'gamelist'
     return f'   <view name="{esde}">\n{body}   </view>\n'
 
@@ -143,7 +224,7 @@ def widen(xml, ratio):
     k = (16 / 9) / ratio; off = (1 - k) / 2
     theme = ET.fromstring(xml)
     for e in theme.iter():
-        if e.get('name') is None or e.tag in ('view', 'helpsystem') or e.get('name') in FULL_BLEED: continue
+        if e.get('name') is None or e.tag in ('view', 'helpsystem', 'systemstatus') or e.get('name') in FULL_BLEED: continue
         for c in e:
             if c.tag == 'horizontalMargin': c.text = f'{float(c.text) * k:.6g}'
             elif c.tag in XSCALED + ('pos',):
@@ -151,6 +232,7 @@ def widen(xml, ratio):
                 c.text = f'{x * k + (off if c.tag == "pos" else 0):.6g} {y:.6g}'
     return ET.tostring(theme, encoding='unicode') + '\n'
 
+shutil.rmtree('_inc/esde/anim', ignore_errors=True)
 os.makedirs('_inc/esde/systems', exist_ok=True)
 for ratio, key in RATIOS.items():
     sel = dict(chosen, screenRatio=key)
@@ -167,13 +249,16 @@ ALIAS = dict(n3ds='3ds', atarixe='atarixegs', cdimono1='cdi', cdtv='amigacdtv', 
     sega32xna='sega32x', snesna='snes', stv='segastv', naomigd='naomi', neogeocdjp='neogeocd', tanodragon='dragon32',
     windows3x='w311', windows9x='windows', quake='tyrquake', cps='cps1', pcarcade='arcade', consolearcade='arcade',
     androidapps='android', androidgames='android', **{'vertical-arcade': 'auto-verticalarcade', 'type-x': 'teknoparrot'})
-for new, old in ALIAS.items():
-    open(f'_inc/esde/systems/{new}.xml', 'w').write(f'<theme>\n   <variables>\n      <artDir>{old}</artDir>\n   </variables>\n</theme>\n')
-
+INFO = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'system_info.json')))
+for name in sorted(set(ALIAS) | set(INFO)):
+    v = {'artDir': ALIAS[name]} if name in ALIAS else {}
+    if name in INFO: v.update(systemManufacturer=INFO[name]['manufacturer'], systemReleaseYear=INFO[name]['year'])
+    body = ''.join(f'      <{k}>{escape(x)}</{k}>\n' for k, x in v.items())
+    open(f'_inc/esde/systems/{name}.xml', 'w').write(f'<theme>\n   <variables>\n{body}   </variables>\n</theme>\n')
 ALL = {**RATIOS, **{r: r.replace(':', '-') for r in WIDE}}
 ratios = ''.join(f'   <aspectRatio name="{r}">\n      <include>./_inc/esde/ratio-{k}.xml</include>\n   </aspectRatio>\n' for r, k in ALL.items())
 sounds = ''.join(f'      <sound name="{n}">\n         <path>./_inc/{f}.wav</path>\n      </sound>\n' for n, f in (('systembrowse', 'wheel'), ('scroll', 'gamelist')))
-open('theme.xml', 'w').write('<theme>\n   <variables>\n      <artDir>${system.theme}</artDir>\n   </variables>\n'
+open('theme.xml', 'w').write('<theme>\n   <variables>\n      <artDir>${system.theme}</artDir>\n      <systemManufacturer>-</systemManufacturer>\n      <systemReleaseYear>-</systemReleaseYear>\n   </variables>\n'
     '   <include>./_inc/esde/systems/${system.theme}.xml</include>\n'
     f'   <view name="all">\n{sounds}   </view>\n{ratios}</theme>\n')
 open('capabilities.xml', 'w').write('<themeCapabilities>\n   <themeName>Batocera Club Reloaded</themeName>\n'

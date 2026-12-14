@@ -1,5 +1,7 @@
 <theme>
    <variables>
       <artDir>mastersystem</artDir>
+      <systemManufacturer>Sega</systemManufacturer>
+      <systemReleaseYear>1985</systemReleaseYear>
    </variables>
 </theme>

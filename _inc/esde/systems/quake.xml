@@ -1,5 +1,7 @@
 <theme>
    <variables>
       <artDir>tyrquake</artDir>
+      <systemManufacturer>id Software</systemManufacturer>
+      <systemReleaseYear>1996</systemReleaseYear>
    </variables>
 </theme>

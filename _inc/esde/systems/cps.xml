@@ -1,5 +1,7 @@
 <theme>
    <variables>
       <artDir>cps1</artDir>
+      <systemManufacturer>Capcom</systemManufacturer>
+      <systemReleaseYear>1988</systemReleaseYear>
    </variables>
 </theme>

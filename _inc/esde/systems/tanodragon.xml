@@ -1,5 +1,7 @@
 <theme>
    <variables>
       <artDir>dragon32</artDir>
+      <systemManufacturer>Dragon Data</systemManufacturer>
+      <systemReleaseYear>1984</systemReleaseYear>
    </variables>
 </theme>

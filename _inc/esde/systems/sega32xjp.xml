@@ -1,5 +1,7 @@
 <theme>
    <variables>
       <artDir>sega32x</artDir>
+      <systemManufacturer>Sega</systemManufacturer>
+      <systemReleaseYear>1994</systemReleaseYear>
    </variables>
 </theme>

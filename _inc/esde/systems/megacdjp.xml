@@ -1,5 +1,7 @@
 <theme>
    <variables>
       <artDir>megacd</artDir>
+      <systemManufacturer>Sega</systemManufacturer>
+      <systemReleaseYear>1991</systemReleaseYear>
    </variables>
 </theme>

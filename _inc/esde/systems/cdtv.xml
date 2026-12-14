@@ -1,5 +1,7 @@
 <theme>
    <variables>
       <artDir>amigacdtv</artDir>
+      <systemManufacturer>Commodore</systemManufacturer>
+      <systemReleaseYear>1991</systemReleaseYear>
    </variables>
 </theme>

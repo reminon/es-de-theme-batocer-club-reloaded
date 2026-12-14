@@ -1,5 +1,7 @@
 <theme>
    <variables>
       <artDir>megadrive-japan</artDir>
+      <systemManufacturer>Sega</systemManufacturer>
+      <systemReleaseYear>1988</systemReleaseYear>
    </variables>
 </theme>

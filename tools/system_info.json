@@ -1,0 +1,850 @@
+{
+ "3do": {
+  "manufacturer": "Panasonic",
+  "year": "1993"
+ },
+ "adam": {
+  "manufacturer": "Coleco",
+  "year": "1983"
+ },
+ "ags": {
+  "manufacturer": "Chris Jones",
+  "year": "1997"
+ },
+ "amiga": {
+  "manufacturer": "Commodore",
+  "year": "1985"
+ },
+ "amiga1200": {
+  "manufacturer": "Commodore",
+  "year": "1985"
+ },
+ "amiga600": {
+  "manufacturer": "Commodore",
+  "year": "1985"
+ },
+ "amigacd32": {
+  "manufacturer": "Commodore",
+  "year": "1993"
+ },
+ "amstradcpc": {
+  "manufacturer": "Amstrad",
+  "year": "1984"
+ },
+ "android": {
+  "manufacturer": "Google",
+  "year": "2008"
+ },
+ "androidapps": {
+  "manufacturer": "Google",
+  "year": "2008"
+ },
+ "androidgames": {
+  "manufacturer": "Google",
+  "year": "2008"
+ },
+ "apple2": {
+  "manufacturer": "Apple",
+  "year": "1977"
+ },
+ "apple2gs": {
+  "manufacturer": "Apple",
+  "year": "1986"
+ },
+ "arcade": {
+  "manufacturer": "Various",
+  "year": "Various"
+ },
+ "arcadia": {
+  "manufacturer": "Emerson Radio",
+  "year": "1982"
+ },
+ "archimedes": {
+  "manufacturer": "Acorn",
+  "year": "1987"
+ },
+ "arduboy": {
+  "manufacturer": "Kevin Bates",
+  "year": "2015"
+ },
+ "astrocade": {
+  "manufacturer": "Bally",
+  "year": "1977"
+ },
+ "atari2600": {
+  "manufacturer": "Atari",
+  "year": "1977"
+ },
+ "atari5200": {
+  "manufacturer": "Atari",
+  "year": "1982"
+ },
+ "atari7800": {
+  "manufacturer": "Atari",
+  "year": "1986"
+ },
+ "atari800": {
+  "manufacturer": "Atari",
+  "year": "1979"
+ },
+ "atarijaguar": {
+  "manufacturer": "Atari",
+  "year": "1993"
+ },
+ "atarijaguarcd": {
+  "manufacturer": "Atari",
+  "year": "1995"
+ },
+ "atarilynx": {
+  "manufacturer": "Atari",
+  "year": "1989"
+ },
+ "atarist": {
+  "manufacturer": "Atari",
+  "year": "1985"
+ },
+ "atarixe": {
+  "manufacturer": "Atari",
+  "year": "1987"
+ },
+ "atomiswave": {
+  "manufacturer": "Sammy",
+  "year": "2003"
+ },
+ "auto-allgames": {
+  "manufacturer": "Various",
+  "year": "Various"
+ },
+ "auto-favorites": {
+  "manufacturer": "Various",
+  "year": "Various"
+ },
+ "auto-lastplayed": {
+  "manufacturer": "Various",
+  "year": "Various"
+ },
+ "bbcmicro": {
+  "manufacturer": "Acorn",
+  "year": "1981"
+ },
+ "c64": {
+  "manufacturer": "Commodore",
+  "year": "1982"
+ },
+ "cdimono1": {
+  "manufacturer": "Philips",
+  "year": "1991"
+ },
+ "cdtv": {
+  "manufacturer": "Commodore",
+  "year": "1991"
+ },
+ "chailove": {
+  "manufacturer": "ChaiLove Team",
+  "year": "2017"
+ },
+ "channelf": {
+  "manufacturer": "Fairchild",
+  "year": "1976"
+ },
+ "coco": {
+  "manufacturer": "Tandy Corporation",
+  "year": "1980"
+ },
+ "colecovision": {
+  "manufacturer": "Coleco",
+  "year": "1982"
+ },
+ "completed": {
+  "manufacturer": "Various",
+  "year": "Various"
+ },
+ "consolearcade": {
+  "manufacturer": "Various",
+  "year": "Various"
+ },
+ "cps": {
+  "manufacturer": "Capcom",
+  "year": "1988"
+ },
+ "cps1": {
+  "manufacturer": "Capcom",
+  "year": "1988"
+ },
+ "cps2": {
+  "manufacturer": "Capcom",
+  "year": "1993"
+ },
+ "cps3": {
+  "manufacturer": "Capcom",
+  "year": "1996"
+ },
+ "crvision": {
+  "manufacturer": "VTech",
+  "year": "1982"
+ },
+ "custom-collections": {
+  "manufacturer": "Various",
+  "year": "Various"
+ },
+ "daphne": {
+  "manufacturer": "Matt Ownby",
+  "year": "2007"
+ },
+ "desktop": {
+  "manufacturer": "Various",
+  "year": "Various"
+ },
+ "doom": {
+  "manufacturer": "id Software",
+  "year": "1993"
+ },
+ "dos": {
+  "manufacturer": "Microsoft",
+  "year": "1981"
+ },
+ "dragon32": {
+  "manufacturer": "Dragon Data",
+  "year": "1982"
+ },
+ "dreamcast": {
+  "manufacturer": "Sega",
+  "year": "1998"
+ },
+ "easyrpg": {
+  "manufacturer": "EasyRPG Team",
+  "year": "2007"
+ },
+ "electron": {
+  "manufacturer": "Acorn",
+  "year": "1983"
+ },
+ "emulators": {
+  "manufacturer": "Various",
+  "year": "Various"
+ },
+ "epic": {
+  "manufacturer": "Epic",
+  "year": "2018"
+ },
+ "famicom": {
+  "manufacturer": "Nintendo",
+  "year": "1983"
+ },
+ "fba": {
+  "manufacturer": "FBA Team",
+  "year": "2000"
+ },
+ "fbneo": {
+  "manufacturer": "FBA Team",
+  "year": "2002"
+ },
+ "fds": {
+  "manufacturer": "Nintendo",
+  "year": "1986"
+ },
+ "flash": {
+  "manufacturer": "Macromedia",
+  "year": "1996"
+ },
+ "fm7": {
+  "manufacturer": "Fujitsu",
+  "year": "1982"
+ },
+ "fmtowns": {
+  "manufacturer": "Fujitsu",
+  "year": "1989"
+ },
+ "fpinball": {
+  "manufacturer": "C. Leathley",
+  "year": "2005"
+ },
+ "gamate": {
+  "manufacturer": "Bit Corp.",
+  "year": "1990"
+ },
+ "gameandwatch": {
+  "manufacturer": "Nintendo",
+  "year": "1980"
+ },
+ "gamecom": {
+  "manufacturer": "Tiger Elec.",
+  "year": "1997"
+ },
+ "gamegear": {
+  "manufacturer": "Sega",
+  "year": "1990"
+ },
+ "gb": {
+  "manufacturer": "Nintendo",
+  "year": "1989"
+ },
+ "gba": {
+  "manufacturer": "Nintendo",
+  "year": "2001"
+ },
+ "gbah": {
+  "manufacturer": "Nintendo",
+  "year": "2001"
+ },
+ "gbc": {
+  "manufacturer": "Nintendo",
+  "year": "1998"
+ },
+ "gbch": {
+  "manufacturer": "Nintendo",
+  "year": "1998"
+ },
+ "gbh": {
+  "manufacturer": "Nintendo",
+  "year": "1989"
+ },
+ "gc": {
+  "manufacturer": "Nintendo",
+  "year": "2001"
+ },
+ "genesis": {
+  "manufacturer": "Sega",
+  "year": "1989"
+ },
+ "genh": {
+  "manufacturer": "Sega",
+  "year": "1989"
+ },
+ "gmaster": {
+  "manufacturer": "Hartung",
+  "year": "1990"
+ },
+ "gx4000": {
+  "manufacturer": "Amstrad",
+  "year": "1990"
+ },
+ "intellivision": {
+  "manufacturer": "Mattel",
+  "year": "1979"
+ },
+ "j2me": {
+  "manufacturer": "Oracle",
+  "year": "1998"
+ },
+ "kodi": {
+  "manufacturer": "XBMC Fdn.",
+  "year": "2002"
+ },
+ "laserdisc": {
+  "manufacturer": "Various",
+  "year": "Various"
+ },
+ "lcdgames": {
+  "manufacturer": "Various",
+  "year": "Various"
+ },
+ "lowresnx": {
+  "manufacturer": "Timo Kloss",
+  "year": "2017"
+ },
+ "lutris": {
+  "manufacturer": "M. Comandon",
+  "year": "2010"
+ },
+ "lutro": {
+  "manufacturer": "libretro",
+  "year": "2015"
+ },
+ "macintosh": {
+  "manufacturer": "Apple",
+  "year": "1984"
+ },
+ "mame-advmame": {
+  "manufacturer": "MAME",
+  "year": "1998"
+ },
+ "mame": {
+  "manufacturer": "MAME Team",
+  "year": "1997"
+ },
+ "mark3": {
+  "manufacturer": "Sega",
+  "year": "1985"
+ },
+ "mastersystem": {
+  "manufacturer": "Sega",
+  "year": "1986"
+ },
+ "megacd": {
+  "manufacturer": "Sega",
+  "year": "1993"
+ },
+ "megacdjp": {
+  "manufacturer": "Sega",
+  "year": "1991"
+ },
+ "megadrive": {
+  "manufacturer": "Sega",
+  "year": "1990"
+ },
+ "megadrivejp": {
+  "manufacturer": "Sega",
+  "year": "1988"
+ },
+ "megaduck": {
+  "manufacturer": "Welback",
+  "year": "1993"
+ },
+ "mess": {
+  "manufacturer": "MESS Team",
+  "year": "1998"
+ },
+ "model2": {
+  "manufacturer": "Sega",
+  "year": "1993"
+ },
+ "model3": {
+  "manufacturer": "Sega",
+  "year": "1996"
+ },
+ "moonlight": {
+  "manufacturer": "CWR University",
+  "year": "2014"
+ },
+ "moto": {
+  "manufacturer": "Thomson SA",
+  "year": "1984"
+ },
+ "msx": {
+  "manufacturer": "Microsoft",
+  "year": "1983"
+ },
+ "msx1": {
+  "manufacturer": "Microsoft",
+  "year": "1983"
+ },
+ "msx2": {
+  "manufacturer": "Microsoft",
+  "year": "1985"
+ },
+ "msxturbor": {
+  "manufacturer": "Microsoft",
+  "year": "1991"
+ },
+ "mugen": {
+  "manufacturer": "Elecbyte",
+  "year": "1999"
+ },
+ "multivision": {
+  "manufacturer": "Tsukuda Original",
+  "year": "1983"
+ },
+ "n3ds": {
+  "manufacturer": "Nintendo",
+  "year": "2011"
+ },
+ "n64": {
+  "manufacturer": "Nintendo",
+  "year": "1996"
+ },
+ "n64dd": {
+  "manufacturer": "Nintendo",
+  "year": "1999"
+ },
+ "naomi": {
+  "manufacturer": "Sega",
+  "year": "1998"
+ },
+ "naomi2": {
+  "manufacturer": "Sega",
+  "year": "2000"
+ },
+ "naomigd": {
+  "manufacturer": "Sega",
+  "year": "1998"
+ },
+ "nds": {
+  "manufacturer": "Nintendo",
+  "year": "2004"
+ },
+ "neogeo": {
+  "manufacturer": "SNK",
+  "year": "1990"
+ },
+ "neogeocd": {
+  "manufacturer": "SNK",
+  "year": "1994"
+ },
+ "neogeocdjp": {
+  "manufacturer": "SNK",
+  "year": "1994"
+ },
+ "nes": {
+  "manufacturer": "Nintendo",
+  "year": "1985"
+ },
+ "nesh": {
+  "manufacturer": "Nintendo",
+  "year": "1985"
+ },
+ "ngage": {
+  "manufacturer": "Nokia",
+  "year": "2003"
+ },
+ "ngp": {
+  "manufacturer": "SNK",
+  "year": "1998"
+ },
+ "ngpc": {
+  "manufacturer": "SNK",
+  "year": "1999"
+ },
+ "now-playing": {
+  "manufacturer": "Various",
+  "year": "Various"
+ },
+ "odyssey2": {
+  "manufacturer": "Magnavox",
+  "year": "1978"
+ },
+ "openbor": {
+  "manufacturer": "Senile Team",
+  "year": "2003"
+ },
+ "oric": {
+  "manufacturer": "Tangerine",
+  "year": "1982"
+ },
+ "palm": {
+  "manufacturer": "Palm Inc",
+  "year": "1997"
+ },
+ "pc": {
+  "manufacturer": "IBM",
+  "year": "1981"
+ },
+ "pc88": {
+  "manufacturer": "NEC",
+  "year": "1981"
+ },
+ "pc98": {
+  "manufacturer": "NEC",
+  "year": "1982"
+ },
+ "pcarcade": {
+  "manufacturer": "Various",
+  "year": "Various"
+ },
+ "pcengine": {
+  "manufacturer": "NEC",
+  "year": "1987"
+ },
+ "pcenginecd": {
+  "manufacturer": "NEC",
+  "year": "1988"
+ },
+ "pcfx": {
+  "manufacturer": "NEC",
+  "year": "1994"
+ },
+ "pico8": {
+  "manufacturer": "Lexaloffle",
+  "year": "2015"
+ },
+ "playdate": {
+  "manufacturer": "Panic",
+  "year": "2022"
+ },
+ "plus4": {
+  "manufacturer": "Commodore",
+  "year": "1984"
+ },
+ "pokemini": {
+  "manufacturer": "Nintendo",
+  "year": "2001"
+ },
+ "ports": {
+  "manufacturer": "Various",
+  "year": "Various"
+ },
+ "ps2": {
+  "manufacturer": "Sony",
+  "year": "2000"
+ },
+ "ps3": {
+  "manufacturer": "Sony",
+  "year": "2006"
+ },
+ "ps4": {
+  "manufacturer": "Sony",
+  "year": "2013"
+ },
+ "psp": {
+  "manufacturer": "Sony",
+  "year": "2004"
+ },
+ "psvita": {
+  "manufacturer": "Sony",
+  "year": "2011"
+ },
+ "psx": {
+  "manufacturer": "Sony",
+  "year": "1994"
+ },
+ "pv1000": {
+  "manufacturer": "Casio",
+  "year": "1983"
+ },
+ "quake": {
+  "manufacturer": "id Software",
+  "year": "1996"
+ },
+ "samcoupe": {
+  "manufacturer": "MGT",
+  "year": "1989"
+ },
+ "satellaview": {
+  "manufacturer": "Nintendo",
+  "year": "1995"
+ },
+ "saturn": {
+  "manufacturer": "Sega",
+  "year": "1995"
+ },
+ "saturnjp": {
+  "manufacturer": "Sega",
+  "year": "1994"
+ },
+ "scummvm": {
+  "manufacturer": "ScummVM",
+  "year": "2001"
+ },
+ "scv": {
+  "manufacturer": "Epoch Co.",
+  "year": "1984"
+ },
+ "sega32x": {
+  "manufacturer": "Sega",
+  "year": "1994"
+ },
+ "sega32xjp": {
+  "manufacturer": "Sega",
+  "year": "1994"
+ },
+ "sega32xna": {
+  "manufacturer": "Sega",
+  "year": "1994"
+ },
+ "segacd": {
+  "manufacturer": "Sega",
+  "year": "1992"
+ },
+ "sfc": {
+  "manufacturer": "Nintendo",
+  "year": "1990"
+ },
+ "sg-1000": {
+  "manufacturer": "Sega",
+  "year": "1983"
+ },
+ "sgb": {
+  "manufacturer": "Nintendo",
+  "year": "1994"
+ },
+ "snes": {
+  "manufacturer": "Nintendo",
+  "year": "1992"
+ },
+ "snesh": {
+  "manufacturer": "Nintendo",
+  "year": "1992"
+ },
+ "snesna": {
+  "manufacturer": "Nintendo",
+  "year": "1991"
+ },
+ "snesnah": {
+  "manufacturer": "Nintendo",
+  "year": "1991"
+ },
+ "solarus": {
+  "manufacturer": "Christopho",
+  "year": "2021"
+ },
+ "spectravideo": {
+  "manufacturer": "Spectravideo",
+  "year": "1983"
+ },
+ "steam": {
+  "manufacturer": "Valve",
+  "year": "2003"
+ },
+ "stratagus": {
+  "manufacturer": "Stratagus Team",
+  "year": "1998"
+ },
+ "stv": {
+  "manufacturer": "Sega",
+  "year": "1994"
+ },
+ "sufami": {
+  "manufacturer": "Bandai",
+  "year": "1996"
+ },
+ "supergrafx": {
+  "manufacturer": "NEC",
+  "year": "1989"
+ },
+ "supervision": {
+  "manufacturer": "Watara",
+  "year": "1992"
+ },
+ "supracan": {
+  "manufacturer": "Funtech",
+  "year": "1995"
+ },
+ "switch": {
+  "manufacturer": "Nintendo",
+  "year": "2017"
+ },
+ "symbian": {
+  "manufacturer": "Symbian Ltd.",
+  "year": "1997"
+ },
+ "tanodragon": {
+  "manufacturer": "Dragon Data",
+  "year": "1984"
+ },
+ "tg-cd": {
+  "manufacturer": "NEC",
+  "year": "1989"
+ },
+ "tg16": {
+  "manufacturer": "NEC",
+  "year": "1989"
+ },
+ "ti99": {
+  "manufacturer": "TI",
+  "year": "1981"
+ },
+ "tic80": {
+  "manufacturer": "Vadim Grigoruk",
+  "year": "2017"
+ },
+ "to8": {
+  "manufacturer": "Thomson SA",
+  "year": "1986"
+ },
+ "tools": {
+  "manufacturer": "Various",
+  "year": "Various"
+ },
+ "triforce": {
+  "manufacturer": "Sega",
+  "year": "2002"
+ },
+ "trs-80": {
+  "manufacturer": "Tandy Corp.",
+  "year": "1977"
+ },
+ "type-x": {
+  "manufacturer": "Sega",
+  "year": "2004"
+ },
+ "uzebox": {
+  "manufacturer": "Belogic",
+  "year": "2008"
+ },
+ "vectrex": {
+  "manufacturer": "Smith Eng.",
+  "year": "1982"
+ },
+ "vic20": {
+  "manufacturer": "Commodore",
+  "year": "1980"
+ },
+ "videopac": {
+  "manufacturer": "Philips",
+  "year": "1978"
+ },
+ "vircon32": {
+  "manufacturer": "Carra",
+  "year": "2021"
+ },
+ "virtualboy": {
+  "manufacturer": "Nintendo",
+  "year": "1995"
+ },
+ "vpinball": {
+  "manufacturer": "Visual Pinball",
+  "year": "2000"
+ },
+ "vsmile": {
+  "manufacturer": "VTech",
+  "year": "2004"
+ },
+ "wasm4": {
+  "manufacturer": "Bruno Garcia",
+  "year": "2022"
+ },
+ "wii": {
+  "manufacturer": "Nintendo",
+  "year": "2006"
+ },
+ "wiiu": {
+  "manufacturer": "Nintendo",
+  "year": "2012"
+ },
+ "windows": {
+  "manufacturer": "Microsoft",
+  "year": "1985"
+ },
+ "windows3x": {
+  "manufacturer": "Microsoft",
+  "year": "1992"
+ },
+ "windows9x": {
+  "manufacturer": "Microsoft",
+  "year": "1998"
+ },
+ "wonderswan": {
+  "manufacturer": "Bandai",
+  "year": "1999"
+ },
+ "wonderswancolor": {
+  "manufacturer": "Bandai",
+  "year": "2000"
+ },
+ "x1": {
+  "manufacturer": "Sharp",
+  "year": "1982"
+ },
+ "x68000": {
+  "manufacturer": "Sharp",
+  "year": "1987"
+ },
+ "xbox": {
+  "manufacturer": "Microsoft",
+  "year": "2001"
+ },
+ "xbox360": {
+  "manufacturer": "Microsoft",
+  "year": "2005"
+ },
+ "xboxone": {
+  "manufacturer": "Microsoft",
+  "year": "2013"
+ },
+ "zmachine": {
+  "manufacturer": "J. Berez & M. Blank",
+  "year": "1979"
+ },
+ "zx81": {
+  "manufacturer": "Sinclair",
+  "year": "1981"
+ },
+ "zxnext": {
+  "manufacturer": "SpecNext Ltd.",
+  "year": "2017"
+ },
+ "zxspectrum": {
+  "manufacturer": "Sinclair",
+  "year": "1982"
+ }
+}

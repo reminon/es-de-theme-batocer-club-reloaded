@@ -1,5 +1,7 @@
 <theme>
    <variables>
       <artDir>w311</artDir>
+      <systemManufacturer>Microsoft</systemManufacturer>
+      <systemReleaseYear>1992</systemReleaseYear>
    </variables>
 </theme>

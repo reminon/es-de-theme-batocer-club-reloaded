@@ -1,5 +1,7 @@
 <theme>
    <variables>
       <artDir>thomson</artDir>
+      <systemManufacturer>Thomson SA</systemManufacturer>
+      <systemReleaseYear>1984</systemReleaseYear>
    </variables>
 </theme>

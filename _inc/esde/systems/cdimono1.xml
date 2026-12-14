@@ -1,5 +1,7 @@
 <theme>
    <variables>
       <artDir>cdi</artDir>
+      <systemManufacturer>Philips</systemManufacturer>
+      <systemReleaseYear>1991</systemReleaseYear>
    </variables>
 </theme>

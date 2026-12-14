@@ -1,6 +1,8 @@
 <theme>
    <variables>
       <artDir>${system.theme}</artDir>
+      <systemManufacturer>-</systemManufacturer>
+      <systemReleaseYear>-</systemReleaseYear>
    </variables>
    <include>./_inc/esde/systems/${system.theme}.xml</include>
    <view name="all">

@@ -1,5 +1,7 @@
 <theme>
    <variables>
       <artDir>snes</artDir>
+      <systemManufacturer>Nintendo</systemManufacturer>
+      <systemReleaseYear>1991</systemReleaseYear>
    </variables>
 </theme>
