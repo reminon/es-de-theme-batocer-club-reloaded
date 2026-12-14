@@ -122,19 +122,6 @@ Released: ${systemReleaseYear}</text>
          <gradientType>vertical</gradientType>
          <zIndex>8</zIndex>
       </image>
-      <image name="invader">
-         <pos>0 -0.05</pos>
-         <size>1 1</size>
-         <path>./../../_inc/images/invader.png</path>
-         <color>ffffff</color>
-         <zIndex>100</zIndex>
-      </image>
-      <image name="snakervill">
-         <pos>0.03 0.065</pos>
-         <size>1 1</size>
-         <path>./../../_inc/images/snakervill.png</path>
-         <zIndex>150</zIndex>
-      </image>
       <image name="batocera">
          <pos>0 0</pos>
          <size>1 1</size>
@@ -143,15 +130,6 @@ Released: ${systemReleaseYear}</text>
          <colorEnd>ffffff</colorEnd>
          <gradientType>vertical</gradientType>
          <zIndex>140</zIndex>
-      </image>
-      <image name="lightbatocera">
-         <pos>0 0</pos>
-         <size>1 1</size>
-         <path>./../../_inc/images/lightbatocera.png</path>
-         <color>ffff00</color>
-         <colorEnd>ffff00</colorEnd>
-         <gradientType>vertical</gradientType>
-         <zIndex>120</zIndex>
       </image>
       <image name="club">
          <pos>0 0</pos>
@@ -162,14 +140,14 @@ Released: ${systemReleaseYear}</text>
          <gradientType>vertical</gradientType>
          <zIndex>130</zIndex>
       </image>
-      <image name="lightclub">
+      <animation name="neon">
          <pos>0 0</pos>
+         <origin>0 0</origin>
          <size>1 1</size>
-         <path>./../../_inc/images/lightclub.png</path>
-         <color>46dddd</color>
-         <colorEnd>46dddd</colorEnd>
+         <path>./../../_inc/esde/anim/neon-dab4cb1e.json</path>
+         <scaleFactor>0.75</scaleFactor>
          <zIndex>110</zIndex>
-      </image>
+      </animation>
       <systemstatus name="system-status">
          <pos>0.995 0.008</pos>
          <origin>1 0</origin>
@@ -440,19 +418,6 @@ Released: ${systemReleaseYear}</text>
          <gradientType>vertical</gradientType>
          <zIndex>8</zIndex>
       </image>
-      <image name="invader">
-         <pos>0 -0.05</pos>
-         <size>1 1</size>
-         <path>./../../_inc/images/invader.png</path>
-         <color>ffffff</color>
-         <zIndex>100</zIndex>
-      </image>
-      <image name="snakervill">
-         <pos>0.03 0.065</pos>
-         <size>1 1</size>
-         <path>./../../_inc/images/snakervill.png</path>
-         <zIndex>150</zIndex>
-      </image>
       <image name="batocera">
          <pos>0 0</pos>
          <size>1 1</size>
@@ -461,15 +426,6 @@ Released: ${systemReleaseYear}</text>
          <colorEnd>ffffff</colorEnd>
          <gradientType>vertical</gradientType>
          <zIndex>140</zIndex>
-      </image>
-      <image name="lightbatocera">
-         <pos>0 0</pos>
-         <size>1 1</size>
-         <path>./../../_inc/images/lightbatocera.png</path>
-         <color>ffff00</color>
-         <colorEnd>ffff00</colorEnd>
-         <gradientType>vertical</gradientType>
-         <zIndex>120</zIndex>
       </image>
       <image name="club">
          <pos>0 0</pos>
@@ -480,14 +436,14 @@ Released: ${systemReleaseYear}</text>
          <gradientType>vertical</gradientType>
          <zIndex>130</zIndex>
       </image>
-      <image name="lightclub">
+      <animation name="neon">
          <pos>0 0</pos>
+         <origin>0 0</origin>
          <size>1 1</size>
-         <path>./../../_inc/images/lightclub.png</path>
-         <color>46dddd</color>
-         <colorEnd>46dddd</colorEnd>
+         <path>./../../_inc/esde/anim/neon-dab4cb1e.json</path>
+         <scaleFactor>0.75</scaleFactor>
          <zIndex>110</zIndex>
-      </image>
+      </animation>
       <badges name="badges">
          <pos>0.339 0.31</pos>
          <origin>0 0</origin>
@@ -766,19 +722,6 @@ Released: ${systemReleaseYear}</text>
          <gradientType>vertical</gradientType>
          <zIndex>8</zIndex>
       </image>
-      <image name="invader">
-         <pos>0 -0.05</pos>
-         <size>1 1</size>
-         <path>./../../_inc/images/invader.png</path>
-         <color>ffffff</color>
-         <zIndex>100</zIndex>
-      </image>
-      <image name="snakervill">
-         <pos>0.03 0.065</pos>
-         <size>1 1</size>
-         <path>./../../_inc/images/snakervill.png</path>
-         <zIndex>150</zIndex>
-      </image>
       <image name="batocera">
          <pos>0 0</pos>
          <size>1 1</size>
@@ -787,15 +730,6 @@ Released: ${systemReleaseYear}</text>
          <colorEnd>ffffff</colorEnd>
          <gradientType>vertical</gradientType>
          <zIndex>140</zIndex>
-      </image>
-      <image name="lightbatocera">
-         <pos>0 0</pos>
-         <size>1 1</size>
-         <path>./../../_inc/images/lightbatocera.png</path>
-         <color>ffff00</color>
-         <colorEnd>ffff00</colorEnd>
-         <gradientType>vertical</gradientType>
-         <zIndex>120</zIndex>
       </image>
       <image name="club">
          <pos>0 0</pos>
@@ -806,14 +740,14 @@ Released: ${systemReleaseYear}</text>
          <gradientType>vertical</gradientType>
          <zIndex>130</zIndex>
       </image>
-      <image name="lightclub">
+      <animation name="neon">
          <pos>0 0</pos>
+         <origin>0 0</origin>
          <size>1 1</size>
-         <path>./../../_inc/images/lightclub.png</path>
-         <color>46dddd</color>
-         <colorEnd>46dddd</colorEnd>
+         <path>./../../_inc/esde/anim/neon-dab4cb1e.json</path>
+         <scaleFactor>0.75</scaleFactor>
          <zIndex>110</zIndex>
-      </image>
+      </animation>
       <badges name="badges">
          <pos>0.339 0.31</pos>
          <origin>0 0</origin>
@@ -1061,19 +995,6 @@ Released: ${systemReleaseYear}</text>
          <gradientType>vertical</gradientType>
          <zIndex>8</zIndex>
       </image>
-      <image name="invader">
-         <pos>0 -0.05</pos>
-         <size>1 1</size>
-         <path>./../../_inc/images/invader.png</path>
-         <color>ffffff</color>
-         <zIndex>100</zIndex>
-      </image>
-      <image name="snakervill">
-         <pos>0.03 0.065</pos>
-         <size>1 1</size>
-         <path>./../../_inc/images/snakervill.png</path>
-         <zIndex>150</zIndex>
-      </image>
       <image name="batocera">
          <pos>0 0</pos>
          <size>1 1</size>
@@ -1082,15 +1003,6 @@ Released: ${systemReleaseYear}</text>
          <colorEnd>ffffff</colorEnd>
          <gradientType>vertical</gradientType>
          <zIndex>140</zIndex>
-      </image>
-      <image name="lightbatocera">
-         <pos>0 0</pos>
-         <size>1 1</size>
-         <path>./../../_inc/images/lightbatocera.png</path>
-         <color>ffff00</color>
-         <colorEnd>ffff00</colorEnd>
-         <gradientType>vertical</gradientType>
-         <zIndex>120</zIndex>
       </image>
       <image name="club">
          <pos>0 0</pos>
@@ -1101,14 +1013,14 @@ Released: ${systemReleaseYear}</text>
          <gradientType>vertical</gradientType>
          <zIndex>130</zIndex>
       </image>
-      <image name="lightclub">
+      <animation name="neon">
          <pos>0 0</pos>
+         <origin>0 0</origin>
          <size>1 1</size>
-         <path>./../../_inc/images/lightclub.png</path>
-         <color>46dddd</color>
-         <colorEnd>46dddd</colorEnd>
+         <path>./../../_inc/esde/anim/neon-dab4cb1e.json</path>
+         <scaleFactor>0.75</scaleFactor>
          <zIndex>110</zIndex>
-      </image>
+      </animation>
       <systemstatus name="system-status">
          <pos>0.995 0.008</pos>
          <origin>1 0</origin>

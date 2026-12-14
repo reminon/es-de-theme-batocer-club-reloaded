@@ -6,9 +6,8 @@ from xml.sax.saxutils import escape
 from PIL import Image, ImageChops
 
 ap = argparse.ArgumentParser(); ap.add_argument('--set', action='append', default=[])
-# off by default: on ES-DE 3.5.0 for Android every Lottie layer drew the invader art
-ap.add_argument('--lottie', action='store_true'); a = ap.parse_args()
-ANIMATE = a.lottie
+ap.add_argument('--static', action='store_true', help='no Lottie animation'); a = ap.parse_args()
+ANIMATE = not a.static
 SRC = 'theme.batocera.xml'
 if not os.path.exists(SRC): os.rename('theme.xml', SRC)
 raw = open(SRC, encoding='utf-8-sig').read()
@@ -158,7 +157,7 @@ def convert(view, d, name):
 
 # ES-DE has no storyboards, so looping ones become Lottie files with the artwork embedded
 LOOPABLE = ('opacity', 'color', 'offsetX', 'offsetY')
-FPS, SCREEN = 50, (1920, 1080)
+FPS = 25
 
 def track_value(t, track):
     """Value of one autoreversing track at time t in ms."""
@@ -172,63 +171,66 @@ def track_value(t, track):
         a, b = float(track.get('from', 1 if prop == 'opacity' else 0)), float(track['to'])
     return a + (b - a) * ph
 
-def lottie(name, key, d):
-    if not ANIMATE: return None
+def moving(d):
+    """Looping tracks of a full-art image, or [] if it should stay a plain image."""
     tracks = [t for t in d.get('_loop', []) if t.get('property') in LOOPABLE and float(t['duration']) >= 1000 / FPS]
-    path = d.get('path', '')
-    if not tracks or d['_type'] != 'image' or not os.path.exists(path): return None
-    img = Image.open(path).convert('RGBA')
-    color = d.get('color')
-    if color:
-        rgba = tuple(int(color[i:i + 2], 16) for i in range(0, len(color), 2))
-        img = ImageChops.multiply(img, Image.new('RGBA', img.size, (rgba + (255,))[:4]))
-    box = img.getchannel('A').getbbox()
-    if not box: return None
-    crop = img.crop(box)
-    cycle = math.lcm(*(int(2 * float(t['duration'])) for t in tracks))
-    frames = max(1, round(cycle * FPS / 1000))
-    def amp(prop, size):
-        return max([math.ceil(abs(float(t['to'])) * size) for t in tracks if t['property'] == prop] or [0])
-    padx, pady = amp('offsetX', SCREEN[0]), amp('offsetY', SCREEN[1])
-    size_on_screen = num(d.get('size', '1 1'))
-    # artwork is authored full screen; (bw, bh) is the cropped art in 1920x1080 pixels
-    sx, sy = size_on_screen[0] * SCREEN[0] / img.width, size_on_screen[1] * SCREEN[1] / img.height
-    bw, bh = round(crop.width * sx), round(crop.height * sy)
-    crop = crop.resize((bw, bh))
-    W, H = bw + 2 * padx, bh + 2 * pady
-    buf = io.BytesIO(); crop.save(buf, 'PNG')
-    # ES-DE drew one animation's art in all of them, apparently matching images by asset id
-    art = 'art-' + hashlib.sha1(buf.getvalue()).hexdigest()[:12]
-    opac, place = [], []
-    for f in range(frames + 1):
-        t = f * 1000 / FPS
-        o, dx, dy = 1.0, 0.0, 0.0
-        for tr in tracks:
-            v = track_value(t, tr)
-            if tr['property'] in ('opacity', 'color'): o *= v
-            elif tr['property'] == 'offsetX': dx = v * SCREEN[0]
-            else: dy = v * SCREEN[1]
-        opac.append([round(100 * o, 2)]); place.append([round(padx + dx, 2), round(pady + dy, 2), 0])
+    return tracks if d['_type'] == 'image' and os.path.exists(d.get('path', '')) else []
+
+def lottie(layers, sel):
+    """All moving images as one Lottie file.
+
+    ES-DE 3.5.0 passes rlottie an empty cache key (LottieAnimComponent::setAnimation), so every
+    animation element gets whichever composition loaded first. One shared file sidesteps that.
+    """
+    if not layers: return ''
+    # canvas has the screen's shape, so it maps 1:1 onto a full-screen element
+    ratio = next(r for r, k in RATIOS.items() if k == sel['screenRatio'])
+    w_, h_ = (float(x) for x in ratio.split(':'))
+    screen = (round(1080 * w_ / h_), 1080)
+    frames = max(1, round(math.lcm(*(int(2 * float(t['duration'])) for _, d in layers for t in moving(d))) * FPS / 1000))
     def keys(vals):
         k = [{'t': i, 's': v, 'e': vals[i + 1], 'i': {'x': [1], 'y': [1]}, 'o': {'x': [0], 'y': [0]}}
              for i, v in enumerate(vals[:-1])]
         return {'a': 1, 'k': k + [{'t': frames}]}
     still = lambda v: {'a': 0, 'k': v}
-    anim = {'v': '5.5.2', 'fr': FPS, 'ip': 0, 'op': frames, 'w': W, 'h': H,
-            'assets': [{'id': art, 'w': bw, 'h': bh, 'u': '', 'e': 1,
-                        'p': 'data:image/png;base64,' + base64.b64encode(buf.getvalue()).decode()}],
-            'layers': [{'ddd': 0, 'ty': 2, 'ind': 1, 'refId': art, 'ip': 0, 'op': frames, 'st': 0,
-                        'ks': {'o': keys(opac), 'p': keys(place), 'a': still([0, 0, 0]),
-                               's': still([100, 100, 100]), 'r': still(0)}}]}
+    assets, out_layers = [], []
+    # the first Lottie layer is drawn on top
+    for name, d in sorted(layers, key=lambda x: -float(x[1].get('zIndex', 10))):
+        img = Image.open(d['path']).convert('RGBA')
+        color = d.get('color')
+        if color:
+            rgba = tuple(int(color[i:i + 2], 16) for i in range(0, len(color), 2))
+            img = ImageChops.multiply(img, Image.new('RGBA', img.size, (rgba + (255,))[:4]))
+        box = img.getchannel('A').getbbox()
+        if not box: continue
+        size, pos, origin = num(d.get('size', '1 1')), num(d.get('pos', '0 0')), num(d.get('origin', '0 0'))
+        x0, x1 = (screen[0] * (pos[0] - origin[0] * size[0] + v / img.width * size[0]) for v in (box[0], box[2]))
+        y0, y1 = (screen[1] * (pos[1] - origin[1] * size[1] + v / img.height * size[1]) for v in (box[1], box[3]))
+        art = img.crop(box).resize((round(x1 - x0), round(y1 - y0)))
+        buf = io.BytesIO(); art.save(buf, 'PNG')
+        opac, place = [], []
+        for f in range(frames + 1):
+            o, dx, dy = 1.0, 0.0, 0.0
+            for tr in moving(d):
+                v = track_value(f * 1000 / FPS, tr)
+                if tr['property'] in ('opacity', 'color'): o *= v
+                elif tr['property'] == 'offsetX': dx = v * screen[0]
+                else: dy = v * screen[1]
+            opac.append([round(100 * o, 2)]); place.append([round(x0 + dx, 2), round(y0 + dy, 2), 0])
+        assets.append({'id': name, 'w': art.width, 'h': art.height, 'u': '', 'e': 1,
+                       'p': 'data:image/png;base64,' + base64.b64encode(buf.getvalue()).decode()})
+        out_layers.append({'ddd': 0, 'ty': 2, 'ind': len(out_layers) + 1, 'refId': name, 'ip': 0, 'op': frames, 'st': 0,
+                           'ks': {'o': keys(opac), 'p': keys(place), 'a': still([0, 0, 0]),
+                                  's': still([100, 100, 100]), 'r': still(0)}})
+    text = json.dumps({'v': '5.5.2', 'fr': FPS, 'ip': 0, 'op': frames, 'w': screen[0], 'h': screen[1],
+                       'assets': assets, 'layers': out_layers}, separators=(',', ':'))
     os.makedirs('_inc/esde/anim', exist_ok=True)
-    text = json.dumps(anim, separators=(',', ':'))
-    out = f'_inc/esde/anim/{name}-{hashlib.sha1(text.encode()).hexdigest()[:8]}.json'
+    out = f'_inc/esde/anim/neon-{hashlib.sha1(text.encode()).hexdigest()[:8]}.json'
     with open(out, 'w') as fh: fh.write(text)
-    pos, origin = num(d.get('pos', '0 0')), num(d.get('origin', '0 0'))
-    left = pos[0] - origin[0] * size_on_screen[0] + box[0] / img.width * size_on_screen[0] - padx / SCREEN[0]
-    top = pos[1] - origin[1] * size_on_screen[1] + box[1] / img.height * size_on_screen[1] - pady / SCREEN[1]
-    return el('animation', name, [('pos', f'{left:.6g} {top:.6g}'), ('origin', '0 0'),
-        ('size', f'{W / SCREEN[0]:.6g} {H / SCREEN[1]:.6g}'), ('path', './' + out), ('zIndex', d.get('zIndex', 10))])
+    # zIndex 110 keeps the glows under the static neon tube outlines (130, 140);
+    # scaleFactor trades a little sharpness for much cheaper frames
+    return el('animation', 'neon', [('pos', '0 0'), ('origin', '0 0'), ('size', '1 1'), ('path', './' + out),
+        ('scaleFactor', '0.75'), ('zIndex', 110)])
 
 # ES-DE themes have no music element, so the track rides on a tiny looping video
 TRACK, MUSIC = '_inc/clubMusic/Jesse Kreidel  Booty Club.ogg', '_inc/esde/music.mp4'
@@ -248,8 +250,9 @@ def layout(view, sel):
         if tag in ('datetime', 'rating') and ('text', n) in els:
             style = els.pop(('text', n))
             els[(tag, n)] = {**{k: v for k, v in style.items() if k in ('fontPath', 'fontSize', 'color')}, **els[(tag, n)]}
-    key = next(k for k, v in RATIOS.items() if v == sel['screenRatio']).replace(':', '-')
-    body = ''.join(lottie(n, f'{view}-{key}', d) or convert(view, d, n) for (_, n), d in els.items())
+    layers = [(n, d) for (_, n), d in els.items() if ANIMATE and moving(d)]
+    animated = {n for n, _ in layers}
+    body = ''.join(convert(view, d, n) for (_, n), d in els.items() if n not in animated) + lottie(layers, sel)
     if view in ('video', 'gamecarousel'):
         body += el('badges', 'badges', [('pos', '0.339 0.31'), ('origin', '0 0'), ('size', '0.031 0.5'), ('direction', 'column'),
             ('lines', 1), ('itemsPerLine', 5), ('slots', 'manual,completed,favorite,kidgame,altemulator'), ('zIndex', 5)])
