@@ -1,0 +1,166 @@
+#!/usr/bin/env python3
+"""Convert the Batocera Club Reloaded theme.xml into an ES-DE theme (run from theme root).
+   --set name=value picks a Batocera subset option (default: first listed)."""
+import argparse, os, re, sys, xml.etree.ElementTree as ET
+from xml.sax.saxutils import escape
+
+ap = argparse.ArgumentParser(); ap.add_argument('--set', action='append', default=[]); a = ap.parse_args()
+SRC = 'theme.batocera.xml'
+if not os.path.exists(SRC): os.rename('theme.xml', SRC)
+raw = open(SRC, encoding='utf-8-sig').read()
+raw = re.sub(r'<!--.*?-->', '', raw, flags=re.S)  # source has comments strict XML rejects
+root = ET.fromstring(raw[raw.index('<theme'):])
+subsets = {s.get('name'): [i.get('name') for i in s.findall('include')] for s in root.findall('subset')}
+chosen = {k: v[0] for k, v in subsets.items()}
+for kv in a.set:
+    k, v = kv.split('=', 1)
+    if v not in subsets.get(k, []): sys.exit(f'bad --set {kv}; options: {subsets.get(k, list(subsets))}')
+    chosen[k] = v
+
+RATIOS = {'16:9': '169', '16:10': '161', '4:3': '43', '5:4': '54', '3:2': '32'}
+VARS = {'resolution': '', 'video.resolution': ''}
+skipped = set()
+
+def active(el, sel):
+    if el.get('tinyScreen') == 'true' or any(el.get(x) for x in ('region', 'lang', 'ifArch', 'ifNotArch', 'ifCheevos')): return False
+    cond = el.get('ifSubset')
+    return not cond or all(sel.get(c.split(':')[0].strip()) in c.split(':')[1].split('|') for c in cond.split(','))
+
+def flatten(view, sel):
+    out = {}
+    for v in root.findall('view'):
+        names = [x.strip() for x in v.get('name').split(',')]
+        if not ({view, 'screen'} & set(names)) or not active(v, sel): continue
+        for el in v:
+            if not active(el, sel): continue
+            if el.tag == 'control': skipped.add('storyboard animations'); continue
+            for n in (x.strip() for x in el.get('name').split(',')):
+                d = out.setdefault((el.tag, n), {'_type': el.tag})
+                for p in el:
+                    if p.tag == 'storyboard': skipped.add('storyboard animations'); continue
+                    if not active(p, sel): continue
+                    val = (p.text or '').strip()
+                    for k, r in VARS.items(): val = val.replace('${%s}' % k, r)
+                    d[p.tag] = val.replace('${system.theme}', '${artDir}')
+    return out
+
+def num(s): return [float(x) for x in s.split()]
+def el(tag, name, props):
+    body = ''.join(f'\n         <{k}>{escape(str(v))}</{k}>' for k, v in props if v not in (None, ''))
+    return f'      <{tag} name="{name}">{body}\n      </{tag}>\n'
+def pick(d, *keys): return [(k, d.get(k)) for k in keys]
+def geo(d):
+    g = pick(d, 'pos', 'origin', 'size')
+    if d.get('maxSize'): g.append(('maxSize', ' '.join(f'{min(x, 2):g}' for x in num(d['maxSize']))))
+    return g
+def offscreen(d): return 'pos' in d and max(num(d['pos'])) >= 1
+def static(p): return bool(p) and ('${artDir}' in p or ('$' not in p and os.path.exists(p)))
+
+LABELS = {'md_lbl_players': 'Players:', 'md_lbl_releasedate': 'Released:', 'md_lbl_genre': 'Genre:', 'md_lbl_playcount': 'Play count:'}
+META = {'md_players': 'players', 'md_genre': 'genre', 'md_playcount': 'playcount', 'md_description': 'description'}
+MEDIA = {'md_image': 'screenshot,titlescreen', 'md_thumbnail': 'cover', 'md_marquee': 'marquee'}
+
+def text_style(d):
+    return pick(d, 'fontPath', 'fontSize', 'color', 'lineSpacing') + [('horizontalAlignment', d.get('alignment'))]
+
+def convert(view, d, name):
+    t = d['_type']; z = [('zIndex', d.get('zIndex'))]
+    if d.get('visible') == 'false' or offscreen(d): return ''
+    # launch-screen splash and near-invisible animated overlays would cover the UI without storyboards
+    if name.startswith('openLogo') or (t in ('image', 'video') and float(d.get('opacity') or 1) < 0.05):
+        skipped.add(f'{view}: {t} {name} (animated overlay)'); return ''
+    # replaced by the ES-DE badges element
+    if re.match(r'(0|md_)(manual|savestate|cheevos|kidgame|hidden)$', name): return ''
+    if t == 'carousel' and name == 'systemcarousel':
+        side = d.get('logoAlignment', 'left'); n = int(float(d.get('maxLogoCount', 5))) // 2
+        return el('carousel', name, [('type', 'verticalWheel')] + geo(d) + [('color', d.get('color')),
+            ('staticImage', './_inc/logos/${artDir}.png'),
+            ('text', '${system.fullName}'), ('fontPath', './_inc/fonts/snes.ttf'), ('textColor', 'dddddd'),
+            ('itemSize', d.get('logoSize')), ('itemScale', d.get('logoScale')), ('itemRotation', d.get('logoRotation')),
+            ('itemRotationOrigin', d.get('logoRotationOrigin')), ('itemsBeforeCenter', n), ('itemsAfterCenter', n),
+            ('itemHorizontalAlignment', side), ('wheelHorizontalAlignment', side)] + z)
+    if t == 'textlist':
+        ls = None
+        if d.get('lines') and d.get('fontSize') and d.get('size'):
+            ls = f"{num(d['size'])[1] / float(d['lines']) / float(d['fontSize']):.3f}"
+        return el('textlist', name, geo(d) + pick(d, 'fontPath', 'fontSize', 'selectorColor', 'selectedColor', 'primaryColor',
+            'secondaryColor', 'selectorImagePath', 'horizontalMargin') + [('horizontalAlignment', d.get('alignment')),
+            ('lineSpacing', ls)] + [('zIndex', d.get('zIndex', 20))])
+    if t == 'image':
+        if name == 'logo':
+            if view == 'system': return ''
+            return el('image', name, geo(d) + [('path', './_inc/logos/${artDir}.png'), ('default', './${artDir}/_inc/system.png')] + z)
+        if name in MEDIA:
+            return el('image', name, geo(d) + [('imageType', MEDIA[name]), ('default', d.get('default')), ('color', d.get('color'))] + z)
+        if static(d.get('path')):
+            return el('image', name, geo(d) + pick(d, 'path', 'tile', 'color', 'colorEnd', 'gradientType') + [('zIndex', d.get('zIndex', 10))])
+    if t == 'video':
+        common = geo(d) + pick(d, 'delay', 'audio') + z
+        if name == 'md_video': return el('video', name, common + [('imageType', 'screenshot,cover')])
+        p = './${artDir}/_inc/system.mp4' if name == 'backgroundvideo' else d.get('path')
+        if static(p):
+            if name == 'wallpaperVideo': common = [('pos', '0 0'), ('origin', '0 0'), ('size', '1 1'), ('audio', 'false'), ('zIndex', 1)]
+            return el('video', name, common + [('path', p), ('default', d.get('default'))])
+    if t == 'text':
+        if name in LABELS: return el('text', name, geo(d) + [('text', LABELS[name])] + text_style(d) + z)
+        if name in META: return el('text', name, geo(d) + [('metadata', META[name])] + text_style(d) + z)
+        if name == 'systemInfo': return el('text', name, geo(d) + [('systemdata', 'gamecount')] + text_style(d) + z)
+    if t == 'datetime' and name == 'md_releasedate':
+        return el('datetime', name, geo(d) + [('metadata', 'releasedate')] + text_style(d) + z)
+    if t == 'rating' and name == 'md_rating':
+        return el('rating', name, geo(d) + pick(d, 'filledPath', 'unfilledPath') + z)
+    if name == 'clock':
+        return el('clock', name, pick(d, 'pos', 'fontPath', 'fontSize', 'color'))
+    if t == 'helpsystem':
+        hidden = d.get('textColor') == '00000000'
+        return '' if hidden else el('helpsystem', name, pick(d, 'pos', 'fontPath', 'fontSize', 'textColor', 'iconColor'))
+    skipped.add(f'{view}: {t} {name}')
+    return ''
+
+def layout(view, sel):
+    els = flatten(view, sel)
+    # Batocera styles date/rating fields through <text> groups; carry that onto the typed element
+    for (tag, n) in list(els):
+        if tag in ('datetime', 'rating') and ('text', n) in els:
+            style = els.pop(('text', n))
+            els[(tag, n)] = {**{k: v for k, v in style.items() if k in ('fontPath', 'fontSize', 'color')}, **els[(tag, n)]}
+    body = ''.join(convert(view, d, n) for (_, n), d in els.items())
+    if view == 'video':
+        body += el('badges', 'badges', [('pos', '0.339 0.31'), ('origin', '0 0'), ('size', '0.031 0.5'), ('direction', 'column'),
+            ('lines', 5), ('itemsPerLine', 1), ('slots', 'manual,completed,favorite,kidgame,altemulator'), ('zIndex', 5)])
+        icons = ''.join(f'\n         <customBadgeIcon badge="{b}">./_inc/images/{f}.png</customBadgeIcon>'
+                        for b, f in (('manual', 'book'), ('favorite', 'Contest'), ('kidgame', 'kid')))
+        body = body.replace('<slots>', icons.lstrip() + '\n         <slots>')
+    esde = 'system' if view == 'system' else 'gamelist'
+    return f'   <view name="{esde}">\n{body}   </view>\n'
+
+os.makedirs('_inc/esde/systems', exist_ok=True)
+for ratio, key in RATIOS.items():
+    sel = dict(chosen, screenRatio=key)
+    xml = '<theme>\n' + layout('system', sel) + layout('video', sel) + '</theme>\n'
+    # included files resolve ./ against their own folder
+    open(f'_inc/esde/ratio-{key}.xml', 'w').write(xml.replace('>./', '>./../../'))
+
+ALIAS = dict(n3ds='3ds', atarixe='atarixegs', cdimono1='cdi', cdtv='amigacdtv', mark3='mastersystem', megacdjp='megacd',
+    megadrivejp='megadrive-japan', moto='thomson', pcenginecd='pce-cd', plus4='cplus4', saturnjp='saturn', sega32xjp='sega32x',
+    sega32xna='sega32x', snesna='snes', stv='segastv', naomigd='naomi', neogeocdjp='neogeocd', tanodragon='dragon32',
+    windows3x='w311', windows9x='windows', quake='tyrquake', cps='cps1', pcarcade='arcade', consolearcade='arcade',
+    androidapps='android', androidgames='android', **{'vertical-arcade': 'auto-verticalarcade', 'type-x': 'teknoparrot'})
+for new, old in ALIAS.items():
+    open(f'_inc/esde/systems/{new}.xml', 'w').write(f'<theme>\n   <variables>\n      <artDir>{old}</artDir>\n   </variables>\n</theme>\n')
+
+ratios = ''.join(f'   <aspectRatio name="{r}">\n      <include>./_inc/esde/ratio-{k}.xml</include>\n   </aspectRatio>\n' for r, k in RATIOS.items())
+sounds = ''.join(f'      <sound name="{n}">\n         <path>./_inc/{f}.wav</path>\n      </sound>\n' for n, f in (('systembrowse', 'wheel'), ('scroll', 'gamelist')))
+open('theme.xml', 'w').write('<theme>\n   <variables>\n      <artDir>${system.theme}</artDir>\n   </variables>\n'
+    '   <include>./_inc/esde/systems/${system.theme}.xml</include>\n'
+    f'   <view name="all">\n{sounds}   </view>\n{ratios}</theme>\n')
+open('capabilities.xml', 'w').write('<themeCapabilities>\n   <themeName>Batocera Club Reloaded</themeName>\n'
+    + ''.join(f'   <aspectRatio>{r}</aspectRatio>\n' for r in RATIOS) + '</themeCapabilities>\n')
+
+# ES-DE falls back to the root theme.xml when a system folder has none
+removed = 0
+for s in os.listdir('.'):
+    f = os.path.join(s, 'theme.xml')
+    if os.path.isfile(f): os.remove(f); removed += 1
+print(f'wrote 5 layouts, {len(ALIAS)} system aliases, removed {removed} per-system theme.xml')
+print('not converted:', *sorted(skipped), sep='\n  ')
